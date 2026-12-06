@@ -442,8 +442,14 @@ textarea { resize: vertical; }
 .gallery-fill { width: min(100%, 420px); height: auto; object-fit: contain; }
 .thumb { border: 0; border-radius: 0; background: transparent; color: var(--muted); }
 .thumb.active { background: transparent; color: var(--gold); }
-.motion .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.9s ease, transform 0.9s ease; }
-.motion .reveal.in { opacity: 1; transform: none; }
+.reveal { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html.motion .reveal.pending { opacity: 0; transform: translateY(14px); }
+  html.motion .reveal.in { opacity: 1; transform: none; transition: opacity 0.9s ease, transform 0.9s ease; }
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .reveal, .reveal.pending, .reveal.in { opacity: 1; transform: none; transition: none; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .story-photo { animation: story-zoom 22s ease-out both; }

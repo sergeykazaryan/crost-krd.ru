@@ -48,30 +48,59 @@ export function AudienceLine() {
 
 export function Reveal({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(false);
+  const [phase, setPhase] = useState<"visible" | "pending" | "in">("visible");
 
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
-    if (!document.documentElement.classList.contains("motion")) {
-      setShown(true);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || typeof IntersectionObserver !== "function") return;
+
+    let observer: IntersectionObserver | null = null;
+    let timer = 0;
+    let armed = false;
+    let closed = false;
+
+    const show = () => {
+      if (closed) return;
+      setPhase("in");
+    };
+
+    try {
+      observer = new IntersectionObserver(
+        (entries) => {
+          const hit = entries.some((entry) => entry.isIntersecting);
+          if (!armed) {
+            armed = true;
+            if (hit) observer?.disconnect();
+            return;
+          }
+          if (!hit) return;
+          setPhase("pending");
+          window.requestAnimationFrame(() => show());
+        },
+        { threshold: 0.05, rootMargin: "0px 0px 8% 0px" },
+      );
+      observer.observe(node);
+    } catch {
       return;
     }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setShown(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.16 },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
+
+    timer = window.setTimeout(() => {
+      show();
+      observer?.disconnect();
+    }, 900);
+
+    return () => {
+      closed = true;
+      window.clearTimeout(timer);
+      observer?.disconnect();
+    };
   }, []);
 
+  const className = phase === "pending" ? "reveal pending" : phase === "in" ? "reveal in" : "reveal";
   return (
-    <div ref={ref} className={shown ? "reveal in" : "reveal"}>
+    <div ref={ref} className={className}>
       {children}
     </div>
   );
