@@ -4,6 +4,7 @@ import { brand, contacts } from "./brand.ts";
 import { useCart } from "./cart.tsx";
 import { categories } from "./data.ts";
 import { media } from "./media.ts";
+import { FloatContacts } from "./components/FloatContacts.tsx";
 
 const knowledgeLinks = [
   ["/knowledge", "База знаний"],
@@ -63,8 +64,20 @@ export function Layout() {
           </button>
         </div>
         <nav className="desktop-nav wrap" aria-label="Основное">
-          <NavLink to="/about" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
-            О компании
+          <NavLink to="/lime" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
+            Известь
+          </NavLink>
+          <NavLink to="/clients" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
+            Клиентам
+          </NavLink>
+          <NavLink to="/masters" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
+            Мастерам
+          </NavLink>
+          <NavLink to="/designers" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
+            Дизайнерам
+          </NavLink>
+          <NavLink to="/library" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
+            Библиотека
           </NavLink>
           <div className={`dropdown ${assort ? "open" : ""}`}>
             <button
@@ -137,6 +150,18 @@ export function Layout() {
         </nav>
         {menu ? (
           <div className="mobile-panel wrap">
+            <Link to="/lime">Известь</Link>
+            <Link to="/lime/what">Что такое известь</Link>
+            <Link to="/lime/why">Почему известь</Link>
+            <Link to="/lime/vs-acrylic">Известь или акрил</Link>
+            <Link to="/lime/myths">Мифы</Link>
+            <Link to="/lime/texture">Как выбрать фактуру</Link>
+            <Link to="/clients">Клиентам</Link>
+            <Link to="/masters">Мастерам</Link>
+            <Link to="/masters/certified">Сертифицированные мастера</Link>
+            <Link to="/designers">Дизайнерам</Link>
+            <Link to="/library">Библиотека</Link>
+            <Link to="/venetsianskaya-shtukaturka-krasnodar">Венецианская в Краснодаре</Link>
             <Link to="/about">О компании</Link>
             <Link to="/catalog">Ассортимент</Link>
             {categories.map((category) => (
@@ -208,6 +233,10 @@ export function Layout() {
             <Link to="/samples">Образцы</Link>
             <Link to="/effects">Эффекты</Link>
             <Link to="/lime">Известь</Link>
+            <Link to="/clients">Клиентам</Link>
+            <Link to="/masters">Мастерам</Link>
+            <Link to="/designers">Дизайнерам</Link>
+            <Link to="/library">Библиотека</Link>
           </div>
           <div>
             <h2>Контакты</h2>
@@ -224,6 +253,7 @@ export function Layout() {
           <p>Заказ этой версии сохраняется в браузере и никуда не отправляется. Цены с артикулом DEMO — не прайс завода.</p>
         </div>
       </footer>
+      <FloatContacts />
     </div>
   );
 }

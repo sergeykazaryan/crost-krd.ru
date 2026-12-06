@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { brand } from "../brand.ts";
 import { productBySlug, projects } from "../data.ts";
 import { media, productImage } from "../media.ts";
+import { BuyingPath } from "../components/LeadForm.tsx";
+import { limePages } from "../content/structure.ts";
 import { useTitle } from "../ui.tsx";
 
 const featured = [
@@ -32,10 +34,35 @@ export function HomePage() {
             в Краснодаре
           </h1>
           <p>{brand.tagline}</p>
-          <Link className="btn btn-red" to="/about">
-            Подробнее
+          <Link className="btn btn-red" to="/lime">
+            Почему известь
           </Link>
         </div>
+      </section>
+
+      <section className="wrap section">
+        <h2>Кому</h2>
+        <div className="grid-3">
+          <Link className="tile" to="/clients"><h3>Клиентам</h3><p>Выбор, цена за м², уход, комнаты.</p></Link>
+          <Link className="tile" to="/masters"><h3>Мастерам</h3><p>Ступени, карты, ошибки, аттестация.</p></Link>
+          <Link className="tile" to="/designers"><h3>Дизайнерам</h3><p>Спецификации, JPG, коллекции, образцы.</p></Link>
+        </div>
+      </section>
+      <section className="wrap section">
+        <h2>Как покупают</h2>
+        <BuyingPath />
+        <p><Link to="/lime">Раздел «Известь»</Link></p>
+        <ul>
+          {limePages.map((page) => (
+            <li key={page.slug}><Link to={`/lime/${page.slug}`}>{page.title}</Link></li>
+          ))}
+        </ul>
+      </section>
+      <section className="wrap section">
+        <h2>Доверие</h2>
+        <p><Link to="/projects">Объекты</Link> — фото Краснодара пока заглушки.</p>
+        <p className="banner">Отзывы Яндекс Карт — заглушка, виджет не подключён.</p>
+        <p><Link to="/certificates">Сертификаты</Link> — файлы «уточняется».</p>
       </section>
 
       <section className="wrap section company-split">

@@ -417,7 +417,7 @@ export function ContactsPage() {
             <p>
               <strong>Часы:</strong> {contacts.hours}
             </p>
-            <p>
+            <p id="messengers">
               <a href={contacts.messengers.telegram.href} rel="noreferrer">
                 {contacts.messengers.telegram.label}: {contacts.messengers.telegram.value}
               </a>
@@ -481,7 +481,12 @@ const mapGroups = [
   {
     title: "Известь",
     links: [
-      ["/lime", "Почему известь"],
+      ["/lime", "Хаб известь"],
+      ["/lime/what", "Что такое известь"],
+      ["/lime/why", "Почему известь"],
+      ["/lime/vs-acrylic", "Известь или акрил"],
+      ["/lime/myths", "Мифы об извести"],
+      ["/lime/texture", "Как выбрать фактуру"],
       ["/lime/client", "Заказчику"],
       ["/lime/master", "Мастеру"],
       ["/lime/foreman", "Прорабу"],
@@ -495,6 +500,12 @@ const mapGroups = [
     title: "Выбор и покупка",
     links: [
       ["/catalog", "Каталог"],
+      ["/clients", "Клиентам"],
+      ["/masters", "Мастерам"],
+      ["/masters/certified", "Сертифицированные мастера"],
+      ["/designers", "Дизайнерам"],
+      ["/library", "Библиотека"],
+      ["/venetsianskaya-shtukaturka-krasnodar", "Венецианская штукатурка в Краснодаре"],
       ["/textures", "Каталог фактур"],
       ["/effects", "Эффекты"],
       ["/trends", "Тренды"],
