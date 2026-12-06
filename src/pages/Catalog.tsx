@@ -2,6 +2,8 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { categories, products, zones } from "../data.ts";
 import type { CategoryId, ZoneId } from "../types.ts";
+import { PageBanner } from "../banner.tsx";
+import { media } from "../media.ts";
 import { Crumb, ProductCard, useTitle } from "../ui.tsx";
 
 export function CatalogPage() {
@@ -31,6 +33,8 @@ export function CatalogPage() {
   }
 
   return (
+    <>
+    <PageBanner title="Каталог" image={media.catalog.banner} badge={media.catalog.badge} />
     <div className="wrap section">
       <Crumb items={[{ label: category?.title ?? "Каталог" }]} />
       <div className="section-head">
@@ -88,5 +92,6 @@ export function CatalogPage() {
         </div>
       </div>
     </div>
+    </>
   );
 }

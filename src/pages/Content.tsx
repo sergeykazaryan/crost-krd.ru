@@ -21,6 +21,9 @@ import {
   validateCustomer,
   type CustomerState,
 } from "../ui.tsx";
+import { contacts, yandexMapEmbed, yandexMapLink } from "../brand.ts";
+import { media } from "../media.ts";
+import { PageBanner } from "../banner.tsx";
 import { Interior } from "../visuals.tsx";
 import { NotFoundPage } from "./NotFound.tsx";
 
@@ -57,7 +60,9 @@ export function AboutPage() {
         <Link to="/catalog?type=paint" className="tile"><h2>Краски и лессирующие</h2><p>Укрывистый цвет и прозрачный тон.</p></Link>
         <Link to="/catalog?type=ground" className="tile"><h2>Грунты и защита</h2><p>Кварцевый грунт, воск и лак.</p></Link>
       </div>
-      <p className="banner">Реквизиты для подвала страницы не приложены.</p>
+      <p className="banner">
+        {contacts.company}. {contacts.inn}. {contacts.ogrn}.
+      </p>
     </div>
   );
 }
@@ -353,7 +358,7 @@ export function WherePage() {
     <div className="wrap section">
       <Crumb items={[{ label: "Где купить" }]} />
       <h1>Где купить</h1>
-      <p className="banner">Актуальные точки Crost не переданы. Список ниже демонстрационный, адреса не подтверждены.</p>
+      <p className="banner">Шоурум один: {contacts.showroom.address}. {contacts.hours}.</p>
       {cities.map((city) => (
         <section key={city}>
           <h2>{city}</h2>
@@ -371,7 +376,9 @@ export function WherePage() {
           </div>
         </section>
       ))}
-      <p className="muted">Карта не подключена: без адресов ставить точки не на что.</p>
+      <p>
+        <Link to="/contacts">Карта шоурума на странице контактов</Link>
+      </p>
     </div>
   );
 }
@@ -392,26 +399,57 @@ export function ContactsPage() {
     send(navigate, "contact", customer, customer.topic, customer.comment || "Без комментария");
   }
 
+  const mapLink = yandexMapLink(contacts.showroom.mapQuery);
   return (
-    <div className="wrap section">
-      <Crumb items={[{ label: "Контакты" }]} />
-      <h1>Контакты</h1>
-      <div className="split">
-        <div>
-          <p className="banner">Адрес, почта на домене Crost и часы работы не переданы.</p>
-          <p>Телефон на сайте: +7 812 000-00-00, номер демонстрационный.</p>
-          <p>Карта не ставится, пока нет адреса.</p>
+    <>
+      <PageBanner title="Контакты" image={media.contacts.banner} />
+      <div className="wrap section">
+        <Crumb items={[{ label: "Контакты" }]} />
+        <div className="split">
+          <div>
+            <h2>Связаться с нами</h2>
+            <p>
+              <strong>Телефон:</strong> <a href={contacts.phoneHref ?? undefined}>{contacts.phone}</a>
+            </p>
+            <p>
+              <strong>Почта:</strong> {contacts.email}
+            </p>
+            <p>
+              <strong>Часы:</strong> {contacts.hours}
+            </p>
+            <p id="messengers">
+              <a href={contacts.messengers.telegram.href} rel="noreferrer">
+                {contacts.messengers.telegram.label}: {contacts.messengers.telegram.value}
+              </a>
+            </p>
+            <p>
+              {contacts.messengers.max.label}: {contacts.messengers.max.value}
+            </p>
+            <form className="panel" onSubmit={submit}>
+              <h2>Обращение</h2>
+              <BuyerFields value={customer} onChange={setCustomer} showTopic commentLabel="Комментарий" />
+              {error ? <p className="error">{error}</p> : null}
+              <button className="btn btn-primary" type="submit">
+                Получить номер обращения
+              </button>
+            </form>
+          </div>
+          <div>
+            <h2>Шоурум</h2>
+            <p>{contacts.showroom.address}</p>
+            <p className="muted">{contacts.hours}</p>
+            <div className="map-frame">
+              <iframe title="Шоурум на Яндекс Картах" src={yandexMapEmbed(contacts.showroom.mapQuery)} loading="lazy" />
+            </div>
+            <p>
+              <a href={mapLink} rel="noreferrer">
+                Открыть адрес в Яндекс Картах
+              </a>
+            </p>
+          </div>
         </div>
-        <form className="panel" onSubmit={submit}>
-          <h2>Обращение</h2>
-          <BuyerFields value={customer} onChange={setCustomer} showTopic commentLabel="Комментарий" />
-          {error ? <p className="error">{error}</p> : null}
-          <button className="btn btn-primary" type="submit">
-            Получить номер обращения
-          </button>
-        </form>
       </div>
-    </div>
+    </>
   );
 }
 
@@ -443,7 +481,12 @@ const mapGroups = [
   {
     title: "Известь",
     links: [
-      ["/lime", "Почему известь"],
+      ["/lime", "Хаб известь"],
+      ["/lime/what", "Что такое известь"],
+      ["/lime/why", "Почему известь"],
+      ["/lime/vs-acrylic", "Известь или акрил"],
+      ["/lime/myths", "Мифы об извести"],
+      ["/lime/texture", "Как выбрать фактуру"],
       ["/lime/client", "Заказчику"],
       ["/lime/master", "Мастеру"],
       ["/lime/foreman", "Прорабу"],
@@ -457,6 +500,13 @@ const mapGroups = [
     title: "Выбор и покупка",
     links: [
       ["/catalog", "Каталог"],
+      ["/clients", "Клиентам"],
+      ["/masters", "Мастерам"],
+      ["/masters/certified", "Сертифицированные мастера"],
+      ["/designers", "Дизайнерам"],
+      ["/library", "Библиотека"],
+      ["/venetsianskaya-shtukaturka-krasnodar", "Венецианская штукатурка в Краснодаре"],
+      ["/textures", "Каталог фактур"],
       ["/effects", "Эффекты"],
       ["/trends", "Тренды"],
       ["/samples", "Образцы"],

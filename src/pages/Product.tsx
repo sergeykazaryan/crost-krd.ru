@@ -10,6 +10,7 @@ import {
 } from "../data.ts";
 import { findPack, fromPricePerSqm, packPricePerSqm, rub } from "../logic.ts";
 import { Calculator, Crumb, useTitle, ZoneText } from "../ui.tsx";
+import { ProductTabs } from "./Hubs.tsx";
 import { Gallery, VideoSlot } from "../visuals.tsx";
 import { NotFoundPage } from "./NotFound.tsx";
 
@@ -227,6 +228,8 @@ export function ProductPage() {
         <h2>Калькулятор этой банки</h2>
         <Calculator lockedSlug={product.slug} />
       </section>
+
+      <ProductTabs name={product.name} slug={product.slug} consumption={product.consumption} packs={product.packs} />
 
       <section className="section">
         <h2>Документы</h2>

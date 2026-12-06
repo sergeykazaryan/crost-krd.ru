@@ -39,22 +39,43 @@ import {
   LimeDesignerPage,
   LimeForemanPage,
   LimeMasterPage,
-  LimePage,
   LimeSpecifierPage,
 } from "./pages/Lime.tsx";
 import { CatalogPage } from "./pages/Catalog.tsx";
 import { NotFoundPage } from "./pages/NotFound.tsx";
 import { ProductPage } from "./pages/Product.tsx";
+import {
+  CertifiedMastersPage,
+  ClientRoomPage,
+  ClientsPage,
+  DesignersLandingPage,
+  LibraryPage,
+  LimeHubPage,
+  LimeTopicPage,
+  MastersPage,
+  VenetianLandingPage,
+} from "./pages/Hubs.tsx";
+import { TexturesPage } from "./pages/Textures.tsx";
 import { TrendsPage } from "./pages/Trends.tsx";
+
+function routerBasename(): string | undefined {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+  return base === "" ? undefined : base;
+}
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={routerBasename()}>
       <CartProvider>
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<HomePage />} />
-            <Route path="lime" element={<LimePage />} />
+            <Route path="lime" element={<LimeHubPage />} />
+            <Route path="lime/what" element={<LimeTopicPage />} />
+            <Route path="lime/why" element={<LimeTopicPage />} />
+            <Route path="lime/vs-acrylic" element={<LimeTopicPage />} />
+            <Route path="lime/myths" element={<LimeTopicPage />} />
+            <Route path="lime/texture" element={<LimeTopicPage />} />
             <Route path="lime/client" element={<LimeClientPage />} />
             <Route path="lime/master" element={<LimeMasterPage />} />
             <Route path="lime/foreman" element={<LimeForemanPage />} />
@@ -64,11 +85,19 @@ export default function App() {
             <Route path="lime/choose" element={<LimeChoosePage />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="catalog" element={<CatalogPage />} />
+            <Route path="textures" element={<TexturesPage />} />
             <Route path="catalog/:slug" element={<ProductPage />} />
             <Route path="effects" element={<EffectsPage />} />
             <Route path="effects/:slug" element={<EffectPage />} />
             <Route path="trends" element={<TrendsPage />} />
-            <Route path="designers" element={<DesignersPage />} />
+            <Route path="clients" element={<ClientsPage />} />
+            <Route path="clients/:room" element={<ClientRoomPage />} />
+            <Route path="masters" element={<MastersPage />} />
+            <Route path="masters/certified" element={<CertifiedMastersPage />} />
+            <Route path="designers" element={<DesignersLandingPage />} />
+            <Route path="designers/cards" element={<DesignersPage />} />
+            <Route path="library" element={<LibraryPage />} />
+            <Route path="venetsianskaya-shtukaturka-krasnodar" element={<VenetianLandingPage />} />
             <Route path="samples" element={<SamplesPage />} />
             <Route path="system" element={<SystemPage />} />
             <Route path="colors" element={<ColorsPage />} />
