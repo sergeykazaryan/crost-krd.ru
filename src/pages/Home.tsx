@@ -24,37 +24,59 @@ export function HomePage() {
   return (
     <>
       <section className="brand-hero">
-        <img className="hero-sky" src={media.home.skyline} alt="" />
-        <img className="hero-rhino" src={media.home.rhino} alt="" />
-        <img className="hero-waves" src={media.home.waves} alt="" />
+        <img className="hero-sky" src={media.catalog.banner} alt="" />
+        <div className="hero-shade" />
         <div className="wrap hero-copy">
-          <h1>
-            Декоративная штукатурка
-            <br />
-            в Краснодаре
-          </h1>
+          <p className="kicker">Краснодар · известковые покрытия</p>
+          <h1>Декоративная штукатурка в Краснодаре</h1>
           <p>{brand.tagline}</p>
-          <Link className="btn btn-red" to="/lime">
-            Почему известь
-          </Link>
+          <div className="btn-row">
+            <Link className="btn btn-primary" to="/textures">Подобрать фактуру</Link>
+            <Link className="btn btn-ghost" to="/contacts">Записаться в шоурум</Link>
+          </div>
         </div>
       </section>
 
       <section className="wrap section">
-        <h2>Кому</h2>
-        <div className="grid-3">
-          <Link className="tile" to="/clients"><h3>Клиентам</h3><p>Выбор, цена за м², уход, комнаты.</p></Link>
-          <Link className="tile" to="/masters"><h3>Мастерам</h3><p>Ступени, карты, ошибки, аттестация.</p></Link>
-          <Link className="tile" to="/designers"><h3>Дизайнерам</h3><p>Спецификации, JPG, коллекции, образцы.</p></Link>
+        <p className="kicker">Для кого</p>
+        <h2>Три входа в одну известь</h2>
+        <div className="grid-3 audience-grid">
+          <Link className="audience-card" to="/clients">
+            <img src={media.home.company} alt="" />
+            <div>
+              <p className="kicker">Клиентам</p>
+              <h3>Стена, которая дышит и остаётся спокойной</h3>
+              <p>Фактура, уход и понятная цена за метр.</p>
+              <span>Смотреть направление</span>
+            </div>
+          </Link>
+          <Link className="audience-card" to="/masters">
+            <img src={media.home.school} alt="" />
+            <div>
+              <p className="kicker">Мастерам</p>
+              <h3>Научиться класть известь в шоуруме</h3>
+              <p>Ступени, карты слоёв и разбор ошибок.</p>
+              <span>Открыть программу</span>
+            </div>
+          </Link>
+          <Link className="audience-card" to="/designers">
+            <img src={media.catalog.marble} alt="" />
+            <div>
+              <p className="kicker">Дизайнерам</p>
+              <h3>Фактуры и спецификация для проекта</h3>
+              <p>Коллекции, JPG и запрос образцов.</p>
+              <span>Собрать папку</span>
+            </div>
+          </Link>
         </div>
       </section>
       <section className="wrap section">
         <h2>Как покупают</h2>
         <BuyingPath />
-        <p><Link to="/lime">Раздел «Известь»</Link></p>
+        <p><Link to="/knowledge">База знаний</Link> начинается с извести.</p>
         <ul>
           {limePages.map((page) => (
-            <li key={page.slug}><Link to={`/lime/${page.slug}`}>{page.title}</Link></li>
+            <li key={page.slug}><Link to={`/knowledge/lime/${page.slug}`}>{page.title}</Link></li>
           ))}
         </ul>
       </section>
@@ -161,7 +183,7 @@ export function HomePage() {
             <br />
             в регионах России
           </h2>
-          <Link className="btn btn-red" to="/dealers">
+          <Link className="btn btn-red" to="/partners">
             Узнай условия сотрудничества
           </Link>
         </div>

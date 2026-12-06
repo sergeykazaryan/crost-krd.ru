@@ -49,16 +49,16 @@ export function AboutPage() {
     <div className="wrap section narrow">
       <Crumb items={[{ label: "О компании" }]} />
       <h1>О компании</h1>
-      <p className="lead">Crost выпускает готовые декоративные покрытия: известковые и акриловые составы, краски, лессировки, грунты и защиту.</p>
+      <p className="lead">Crost выпускает декоративные штукатурки и покрытия своей линейки: известковые и акриловые составы, краску OREOL LIME и грунт PRIMER LIME.</p>
       <p>
         Материалы берут для жилья и общественных интерьеров. Реставрационный допуск, город производства и цифры, которые можно публиковать,
         в эту версию не переданы.
       </p>
       <div className="grid-2">
         <Link to="/catalog?type=lime" className="tile"><h2>Известковые</h2><p>Камень и мрамор.</p></Link>
-        <Link to="/catalog?type=acrylic" className="tile"><h2>Акриловые</h2><p>Шёлк, бетон, замша, песок.</p></Link>
-        <Link to="/catalog?type=paint" className="tile"><h2>Краски и лессирующие</h2><p>Укрывистый цвет и прозрачный тон.</p></Link>
-        <Link to="/catalog?type=ground" className="tile"><h2>Грунты и защита</h2><p>Кварцевый грунт, воск и лак.</p></Link>
+        <Link to="/catalog?type=acrylic" className="tile"><h2>Акриловые</h2><p>ETERNA, VENEZIANA, PLASTER, RELIEF и мелкие версии.</p></Link>
+        <Link to="/catalog?type=paint" className="tile"><h2>Краски</h2><p>OREOL LIME.</p></Link>
+        <Link to="/catalog?type=ground" className="tile"><h2>Грунты</h2><p>PRIMER LIME.</p></Link>
       </div>
       <p className="banner">
         {contacts.company}. {contacts.inn}. {contacts.ogrn}.
@@ -73,13 +73,17 @@ export function KnowledgePage() {
     <div className="wrap section">
       <Crumb items={[{ label: "База знаний" }]} />
       <h1>База знаний</h1>
-      <p className="lead">
-        Подготовка, защита и ошибки на объекте. Тексты учебные. Цвета сезона и разбор известковой основы здесь не лежат.
-      </p>
-      <p>
-        Известковые штукатурки и краски разбираются в разделе <Link to="/lime">Известь</Link>. Сезонные сочетания — в{" "}
-        <Link to="/trends">трендах</Link>. Ролики нанесения — отдельным списком.
-      </p>
+      <p className="lead">Сначала известь, затем темы по аудитории. Файлы — в библиотеке.</p>
+      <h2>Известь</h2>
+      <ul className="sheet-list">
+        <li><Link to="/knowledge/lime">Раздел об извести</Link><span>Что это, зачем, сравнение, мифы, фактура и роли.</span></li>
+        <li><Link to="/knowledge/lime/what">Что такое известь</Link></li>
+        <li><Link to="/knowledge/lime/why">Почему известь</Link></li>
+        <li><Link to="/knowledge/lime/vs-acrylic">Известь или акрил</Link></li>
+        <li><Link to="/knowledge/lime/myths">Мифы об извести</Link></li>
+        <li><Link to="/knowledge/lime/texture">Как выбрать фактуру</Link></li>
+      </ul>
+      <h2>По темам</h2>
       <div className="grid-3">
         {articles.map((article) => (
           <Link key={article.slug} to={`/knowledge/${article.slug}`} className="tile">
@@ -89,11 +93,18 @@ export function KnowledgePage() {
           </Link>
         ))}
         <Link to="/knowledge/video" className="tile">
-          <p className="kicker">Видео нанесения</p>
-          <h2>Какого ролика не хватает</h2>
+          <p className="kicker">Видео</p>
+          <h2>Ролики нанесения</h2>
           <p>Список материалов без чужих вставок.</p>
         </Link>
       </div>
+      <h2>По аудитории</h2>
+      <div className="grid-3">
+        <Link className="tile" to="/clients"><h2>Клиентам</h2><p>Выбор, комнаты, уход.</p></Link>
+        <Link className="tile" to="/masters"><h2>Мастерам</h2><p>Слои, ошибки, обучение.</p></Link>
+        <Link className="tile" to="/designers"><h2>Дизайнерам</h2><p>Спецификация и фактуры.</p></Link>
+      </div>
+      <p><Link to="/library">Библиотека документов</Link></p>
     </div>
   );
 }
@@ -286,7 +297,7 @@ export function CertificatesPage() {
 }
 
 export function DealersPage() {
-  useTitle("Дилерам");
+  useTitle("Стать партнёром");
   const navigate = useNavigate();
   const [customer, setCustomer] = useState<CustomerState>(emptyCustomer());
   const [error, setError] = useState("");
@@ -307,9 +318,9 @@ export function DealersPage() {
 
   return (
     <div className="wrap section narrow">
-      <Crumb items={[{ label: "Дилерам" }]} />
-      <h1>Стать дилером</h1>
-      <p className="banner">Оферта дилера не передана. Условия сотрудничества здесь не сформулированы.</p>
+      <Crumb items={[{ label: "Стать партнёром" }]} />
+      <h1>Стать партнёром</h1>
+      <p className="banner">Условия партнёрства не переданы. Текст программы здесь не сформулирован.</p>
       <p>Анкета фиксирует город, компанию, телефон и опыт и получает номер обращения.</p>
       <form className="panel" onSubmit={submit}>
         <BuyerFields value={customer} onChange={setCustomer} showCompany commentLabel="Опыт" />
@@ -481,19 +492,19 @@ const mapGroups = [
   {
     title: "Известь",
     links: [
-      ["/lime", "Хаб известь"],
-      ["/lime/what", "Что такое известь"],
-      ["/lime/why", "Почему известь"],
-      ["/lime/vs-acrylic", "Известь или акрил"],
-      ["/lime/myths", "Мифы об извести"],
-      ["/lime/texture", "Как выбрать фактуру"],
-      ["/lime/client", "Заказчику"],
-      ["/lime/master", "Мастеру"],
-      ["/lime/foreman", "Прорабу"],
-      ["/lime/designer", "Дизайнеру"],
-      ["/lime/specifier", "Проектировщику"],
-      ["/lime/compare", "Сравнение основ"],
-      ["/lime/choose", "Как выбрать и заказать"],
+      ["/knowledge/lime", "Хаб известь"],
+      ["/knowledge/lime/what", "Что такое известь"],
+      ["/knowledge/lime/why", "Почему известь"],
+      ["/knowledge/lime/vs-acrylic", "Известь или акрил"],
+      ["/knowledge/lime/myths", "Мифы об извести"],
+      ["/knowledge/lime/texture", "Как выбрать фактуру"],
+      ["/knowledge/lime/client", "Заказчику"],
+      ["/knowledge/lime/master", "Мастеру"],
+      ["/knowledge/lime/foreman", "Прорабу"],
+      ["/knowledge/lime/designer", "Дизайнеру"],
+      ["/knowledge/lime/specifier", "Проектировщику"],
+      ["/knowledge/lime/compare", "Сравнение основ"],
+      ["/knowledge/lime/choose", "Как выбрать и заказать"],
     ],
   },
   {
@@ -523,7 +534,7 @@ const mapGroups = [
     links: [
       ["/designers", "Дизайнерам"],
       ["/decorators", "Декораторам"],
-      ["/dealers", "Дилерам"],
+      ["/partners", "Стать партнёром"],
       ["/school", "Школа мастеров"],
       ["/school/schedule", "Расписание"],
       ["/knowledge", "База знаний"],

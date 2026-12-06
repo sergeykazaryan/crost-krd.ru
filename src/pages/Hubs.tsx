@@ -22,17 +22,19 @@ function Shell({
   title,
   description,
   crumb,
+  parent,
   children,
 }: {
   title: string;
   description: string;
   crumb: string;
+  parent?: { label: string; to: string };
   children: ReactNode;
 }) {
   useSeo(title, description);
   return (
     <div className="wrap section">
-      <Crumb items={[{ label: crumb }]} />
+      <Crumb items={parent ? [parent, { label: crumb }] : [{ label: crumb }]} />
       <h1>{title}</h1>
       <p className="lead">{description}</p>
       {children}
@@ -42,19 +44,19 @@ function Shell({
 
 export function LimeHubPage() {
   return (
-    <Shell title="Известь" description="Вход в известковые штукатурки и краски CROST: что это, зачем, сравнение и выбор фактуры." crumb="Известь">
+    <Shell title="Известь" description="Вход в известковые штукатурки и краски CROST: что это, зачем, сравнение и выбор фактуры." crumb="Известь" parent={{ label: "База знаний", to: "/knowledge" }}>
       <ul className="sheet-list">
         {limePages.map((page) => (
           <li key={page.slug}>
-            <Link to={`/lime/${page.slug}`}>{page.title}</Link>
+            <Link to={`/knowledge/lime/${page.slug}`}>{page.title}</Link>
             <span>{page.description}</span>
           </li>
         ))}
       </ul>
       <p>
-        Роли на объекте: <Link to="/lime/client">заказчик</Link>, <Link to="/lime/master">мастер</Link>,{" "}
-        <Link to="/lime/foreman">прораб</Link>, <Link to="/lime/designer">дизайнер</Link>,{" "}
-        <Link to="/lime/specifier">проектировщик</Link>.
+        Роли на объекте: <Link to="/knowledge/lime/client">заказчик</Link>, <Link to="/knowledge/lime/master">мастер</Link>,{" "}
+        <Link to="/knowledge/lime/foreman">прораб</Link>, <Link to="/knowledge/lime/designer">дизайнер</Link>,{" "}
+        <Link to="/knowledge/lime/specifier">проектировщик</Link>.
       </p>
       <BuyingPath />
       <ActionRow />
@@ -70,7 +72,7 @@ export function LimeTopicPage() {
   if (!page) return <NotFoundPage />;
   return (
     <div className="wrap section">
-      <Crumb items={[{ label: "Известь", to: "/lime" }, { label: page.title }]} />
+      <Crumb items={[{ label: "База знаний", to: "/knowledge" }, { label: "Известь", to: "/knowledge/lime" }, { label: page.title }]} />
       <h1>{page.title}</h1>
       <p className="lead">{page.description}</p>
       {page.slug === "vs-acrylic" ? (

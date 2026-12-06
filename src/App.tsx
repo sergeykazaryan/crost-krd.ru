@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { CartProvider } from "./cart.tsx";
 import { Layout } from "./layout.tsx";
 import {
@@ -58,6 +58,12 @@ import {
 import { TexturesPage } from "./pages/Textures.tsx";
 import { TrendsPage } from "./pages/Trends.tsx";
 
+function LegacyRedirect({ from, to }: { from: string; to: string }) {
+  const location = useLocation();
+  const next = location.pathname.replace(from, to);
+  return <Navigate to={`${next}${location.search}${location.hash}`} replace />;
+}
+
 function routerBasename(): string | undefined {
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   return base === "" ? undefined : base;
@@ -70,19 +76,8 @@ export default function App() {
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<HomePage />} />
-            <Route path="lime" element={<LimeHubPage />} />
-            <Route path="lime/what" element={<LimeTopicPage />} />
-            <Route path="lime/why" element={<LimeTopicPage />} />
-            <Route path="lime/vs-acrylic" element={<LimeTopicPage />} />
-            <Route path="lime/myths" element={<LimeTopicPage />} />
-            <Route path="lime/texture" element={<LimeTopicPage />} />
-            <Route path="lime/client" element={<LimeClientPage />} />
-            <Route path="lime/master" element={<LimeMasterPage />} />
-            <Route path="lime/foreman" element={<LimeForemanPage />} />
-            <Route path="lime/designer" element={<LimeDesignerPage />} />
-            <Route path="lime/specifier" element={<LimeSpecifierPage />} />
-            <Route path="lime/compare" element={<LimeComparePage />} />
-            <Route path="lime/choose" element={<LimeChoosePage />} />
+            <Route path="lime" element={<Navigate to="/knowledge/lime" replace />} />
+            <Route path="lime/*" element={<LegacyRedirect from="/lime" to="/knowledge/lime" />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="catalog" element={<CatalogPage />} />
             <Route path="textures" element={<TexturesPage />} />
@@ -104,13 +99,27 @@ export default function App() {
             <Route path="calculator" element={<CalculatorPage />} />
             <Route path="knowledge" element={<KnowledgePage />} />
             <Route path="knowledge/video" element={<VideoPage />} />
+            <Route path="knowledge/lime" element={<LimeHubPage />} />
+            <Route path="knowledge/lime/what" element={<LimeTopicPage />} />
+            <Route path="knowledge/lime/why" element={<LimeTopicPage />} />
+            <Route path="knowledge/lime/vs-acrylic" element={<LimeTopicPage />} />
+            <Route path="knowledge/lime/myths" element={<LimeTopicPage />} />
+            <Route path="knowledge/lime/texture" element={<LimeTopicPage />} />
+            <Route path="knowledge/lime/client" element={<LimeClientPage />} />
+            <Route path="knowledge/lime/master" element={<LimeMasterPage />} />
+            <Route path="knowledge/lime/foreman" element={<LimeForemanPage />} />
+            <Route path="knowledge/lime/designer" element={<LimeDesignerPage />} />
+            <Route path="knowledge/lime/specifier" element={<LimeSpecifierPage />} />
+            <Route path="knowledge/lime/compare" element={<LimeComparePage />} />
+            <Route path="knowledge/lime/choose" element={<LimeChoosePage />} />
             <Route path="knowledge/:slug" element={<ArticlePage />} />
             <Route path="school" element={<SchoolPage />} />
             <Route path="school/schedule" element={<SchedulePage />} />
             <Route path="projects" element={<ProjectsPage />} />
             <Route path="projects/:slug" element={<ProjectPage />} />
             <Route path="certificates" element={<CertificatesPage />} />
-            <Route path="dealers" element={<DealersPage />} />
+            <Route path="partners" element={<DealersPage />} />
+            <Route path="dealers" element={<Navigate to="/partners" replace />} />
             <Route path="decorators" element={<DecoratorsPage />} />
             <Route path="where" element={<WherePage />} />
             <Route path="contacts" element={<ContactsPage />} />
