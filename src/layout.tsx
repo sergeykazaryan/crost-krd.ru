@@ -5,7 +5,6 @@ import { contacts } from "./brand.ts";
 import { useCart } from "./cart.tsx";
 import { categories } from "./data.ts";
 import { media } from "./media.ts";
-import { FloatContacts } from "./components/FloatContacts.tsx";
 
 const knowledgeLinks = [
   ["/knowledge", "База знаний"],
@@ -20,22 +19,12 @@ export function Layout() {
   const [menu, setMenu] = useState(false);
   const [assort, setAssort] = useState(false);
   const [who, setWho] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     setMenu(false);
     setAssort(false);
     setWho(false);
   }, [location.pathname, location.search]);
-
-  useEffect(() => {
-    function onScroll() {
-      setScrolled(window.scrollY > 24);
-    }
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -56,7 +45,7 @@ export function Layout() {
       <a className="skip" href="#content">
         К содержанию
       </a>
-      <header className={`site-header ${menu || scrolled || location.pathname !== "/" ? "solid" : "over-hero"}`}>
+      <header className="site-header">
         <div className="wrap topbar">
           <Link to="/" className="brand">
             <img src={media.brand.logo} alt="CROST" />
@@ -213,7 +202,6 @@ export function Layout() {
           <p>Заказ этой версии сохраняется в браузере и никуда не отправляется. Цены с артикулом DEMO — не прайс завода.</p>
         </div>
       </footer>
-      <FloatContacts />
     </div>
   );
 }

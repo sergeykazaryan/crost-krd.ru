@@ -22,9 +22,9 @@ import {
   type CustomerState,
 } from "../ui.tsx";
 import { contacts, yandexMapEmbed, yandexMapLink } from "../brand.ts";
-import { gallerySrc, media } from "../media.ts";
+import { media } from "../media.ts";
+import { NextStop, Still, StoryFigure } from "../components/Story.tsx";
 import { PageBanner } from "../banner.tsx";
-import { Interior } from "../visuals.tsx";
 import { NotFoundPage } from "./NotFound.tsx";
 
 function send(
@@ -54,15 +54,13 @@ export function AboutPage() {
         Материалы берут для жилья и общественных интерьеров. Реставрационный допуск, город производства и цифры, которые можно публиковать,
         в эту версию не переданы.
       </p>
-      <div className="grid-2">
-        <Link to="/catalog?type=lime" className="tile"><h2>Известковые</h2><p>Камень и мрамор.</p></Link>
-        <Link to="/catalog?type=acrylic" className="tile"><h2>Акриловые</h2><p>ETERNA, VENEZIANA, PLASTER, RELIEF и мелкие версии.</p></Link>
-        <Link to="/catalog?type=paint" className="tile"><h2>Краски</h2><p>OREOL LIME.</p></Link>
-        <Link to="/catalog?type=ground" className="tile"><h2>Грунты</h2><p>PRIMER LIME.</p></Link>
-      </div>
+      <p>
+        В линейке известковые составы, акриловые покрытия, краска OREOL LIME и грунт PRIMER LIME.
+      </p>
       <p className="banner">
         {contacts.company}. {contacts.inn}. {contacts.ogrn}.
       </p>
+      <NextStop to="/knowledge/lime">К извести</NextStop>
     </div>
   );
 }
@@ -71,45 +69,40 @@ export function KnowledgePage() {
   useTitle("База знаний");
   return (
     <>
-    <img className="section-hero" src={gallerySrc("close")} alt="" loading="lazy" decoding="async" />
-    <div className="wrap section">
+    <Still src={media.catalog.banner} alt="Интерьер с фактурой Crost" frame={1200} width={1200} height={1000} />
+    <article className="story-passage">
       <Crumb items={[{ label: "База знаний" }]} />
       <h1>База знаний</h1>
-      <p className="lead">Сначала известь, затем темы по аудитории. Файлы — в библиотеке.</p>
-      <h2>Известь</h2>
+      <p className="lead">Сначала известь. Дальше — короткие заметки и роли. Файлы лежат в библиотеке.</p>
+      <p>
+        Раздел <Link to="/knowledge/lime">об извести</Link> идёт от того, что это за слой, к сравнению с акрилом и выбору фактуры.
+      </p>
+      <h2>Заметки</h2>
       <ul className="sheet-list">
-        <li><Link to="/knowledge/lime">Раздел об извести</Link><span>Что это, зачем, сравнение, мифы, фактура и роли.</span></li>
-        <li><Link to="/knowledge/lime/what">Что такое известь</Link></li>
-        <li><Link to="/knowledge/lime/why">Почему известь</Link></li>
-        <li><Link to="/knowledge/lime/vs-acrylic">Известь или акрил</Link></li>
-        <li><Link to="/knowledge/lime/myths">Мифы об извести</Link></li>
-        <li><Link to="/knowledge/lime/texture">Как выбрать фактуру</Link></li>
-      </ul>
-      <h2>По темам</h2>
-      <div className="grid-3">
         {articles.map((article) => (
-          <Link key={article.slug} to={`/knowledge/${article.slug}`} className="tile">
-            <p className="kicker">{article.section}</p>
-            <h2>{article.title}</h2>
-            <p>{article.lead}</p>
-          </Link>
+          <li key={article.slug}>
+            <Link to={`/knowledge/${article.slug}`}>{article.title}</Link>
+            <span>{article.lead}</span>
+          </li>
         ))}
-        <Link to="/knowledge/video" className="tile">
-          <p className="kicker">Видео</p>
-          <h2>Ролики нанесения</h2>
-          <p>Список материалов без чужих вставок.</p>
-        </Link>
-      </div>
-      <h2>По аудитории</h2>
-      <div className="grid-3">
-        <Link className="tile" to="/private-buyers"><h2>Частным покупателям</h2><p>Выбор, комнаты, уход.</p></Link>
-        <Link className="tile" to="/masters"><h2>Мастерам</h2><p>Слои, ошибки, обучение.</p></Link>
-        <Link className="tile" to="/designers"><h2>Дизайнерам</h2><p>Спецификация и фактуры.</p></Link>
-        <Link className="tile" to="/contractors"><h2>Подрядным организациям</h2><p>Объёмы, техкарты, бригада.</p></Link>
-        <Link className="tile" to="/builders"><h2>Строительным компаниям</h2><p>Фасад, интерьер, тендер.</p></Link>
-      </div>
-      <p><Link to="/library">Библиотека документов</Link></p>
-    </div>
+        <li>
+          <Link to="/knowledge/video">Ролики нанесения</Link>
+          <span>Список материалов без чужих вставок.</span>
+        </li>
+      </ul>
+      <p>
+        <Link to="/private-buyers">Частным покупателям</Link>
+        {" · "}
+        <Link to="/masters">мастерам</Link>
+        {" · "}
+        <Link to="/designers">дизайнерам</Link>
+        {" · "}
+        <Link to="/contractors">подрядным организациям</Link>
+        {" · "}
+        <Link to="/builders">строительным компаниям</Link>
+      </p>
+      <NextStop to="/knowledge/lime">Читать об извести</NextStop>
+    </article>
     </>
   );
 }
@@ -142,6 +135,7 @@ export function ArticlePage() {
           );
         })}
       </ul>
+      <NextStop to="/knowledge/lime">Вернуться к извести</NextStop>
     </div>
   );
 }
@@ -163,6 +157,7 @@ export function VideoPage() {
           </li>
         ))}
       </ul>
+      <NextStop to="/school">Как этому учат</NextStop>
     </div>
   );
 }
@@ -181,9 +176,7 @@ export function SchoolPage() {
         </section>
       ))}
       <p className="banner">Публичного реестра мастеров в этой версии нет.</p>
-      <Link className="btn btn-primary" to="/school/schedule">
-        Сообщить о наборе
-      </Link>
+      <NextStop to="/school/schedule">Сообщить о наборе</NextStop>
     </div>
   );
 }
@@ -216,6 +209,7 @@ export function SchedulePage() {
           Сообщить о наборе
         </button>
       </form>
+      <NextStop to="/contacts">В шоурум</NextStop>
     </div>
   );
 }
@@ -223,27 +217,29 @@ export function SchedulePage() {
 export function ProjectsPage() {
   useTitle("Работы");
   return (
-    <div className="wrap section">
-      <Crumb items={[{ label: "Работы" }]} />
-      <h1>Наши работы</h1>
-      <p className="lead">Объекты ниже демонстрационные. Это не реализованные работы Crost и не фото с площадок.</p>
-      <div className="grid-2">
-        {projects.map((project) => {
-          const material = productBySlug(project.materialSlug);
-          if (!material) return null;
-          return (
-            <Link key={project.slug} to={`/projects/${project.slug}`} className="project-card">
-              <Interior texture={material.texture} caption={project.room} />
-              <h2>{project.title}</h2>
-              <p>
-                {project.room} · {project.city} · {project.year}
-              </p>
-              <p className="muted">{material.name}</p>
-            </Link>
-          );
-        })}
-      </div>
-    </div>
+    <>
+      <Still src={media.catalog.banner} alt="Интерьер со штукатуркой Crost" frame={1200} width={1200} height={1000} />
+      <article className="story-passage">
+        <Crumb items={[{ label: "Работы" }]} />
+        <h1>Наши работы</h1>
+        <p className="lead">Названия объектов с сайта завода. Краснодарских фото пока нет, выдуманные интерьеры не рисуем.</p>
+        <ul className="sheet-list">
+          {projects.map((project) => {
+            const material = productBySlug(project.materialSlug);
+            if (!material) return null;
+            return (
+              <li key={project.slug}>
+                <Link to={`/projects/${project.slug}`}>{project.title}</Link>
+                <span>
+                  {project.room} · {project.city} · {project.year} · {material.name}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+        <NextStop to="/contacts">Посмотреть в шоуруме</NextStop>
+      </article>
+    </>
   );
 }
 
@@ -257,7 +253,7 @@ export function ProjectPage() {
     <div className="wrap section">
       <Crumb items={[{ label: "Работы", to: "/projects" }, { label: project.title }]} />
       <div className="product-layout">
-        <Interior texture={material.texture} caption={project.room} />
+        <Still src={media.catalog.banner} alt="Интерьер со штукатуркой Crost" frame={1200} width={1200} height={1000} />
         <div>
           <h1>{project.title}</h1>
           <p className="banner">{project.summary}</p>
@@ -267,15 +263,7 @@ export function ProjectPage() {
             <div><dt>Год</dt><dd>{project.year}</dd></div>
             <div><dt>Материал</dt><dd><Link to={`/catalog/${material.slug}`}>{material.name}</Link></dd></div>
           </dl>
-          {material.inStock ? (
-            <Link className="btn btn-primary" to={`/catalog/${material.slug}`}>
-              Купить состав
-            </Link>
-          ) : (
-            <Link className="btn btn-primary" to={`/order?type=invoice&material=${material.slug}&pack=${material.packs[0].kg}&qty=1`}>
-              Заказать состав
-            </Link>
-          )}
+          <NextStop to={`/catalog/${material.slug}`}>К материалу {material.name}</NextStop>
         </div>
       </div>
     </div>
@@ -323,7 +311,7 @@ export function DealersPage() {
 
   return (
     <>
-    <img className="section-hero" src={gallerySrc("warm")} alt="" loading="lazy" decoding="async" />
+    <StoryFigure id="close" alt="Фактура Crost" />
     <div className="wrap section narrow">
       <Crumb items={[{ label: "Стать партнёром" }]} />
       <h1>Стать партнёром</h1>
@@ -336,6 +324,7 @@ export function DealersPage() {
           Отправить анкету
         </button>
       </form>
+      <NextStop to="/contacts">Контакты шоурума</NextStop>
     </div>
     </>
   );
@@ -467,6 +456,7 @@ export function ContactsPage() {
             </p>
           </div>
         </div>
+        <NextStop to="/samples">Запросить образец</NextStop>
       </div>
     </>
   );
