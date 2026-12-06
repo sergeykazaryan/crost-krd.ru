@@ -22,7 +22,7 @@ import {
   type CustomerState,
 } from "../ui.tsx";
 import { contacts, yandexMapEmbed, yandexMapLink } from "../brand.ts";
-import { media } from "../media.ts";
+import { gallerySrc, media } from "../media.ts";
 import { PageBanner } from "../banner.tsx";
 import { Interior } from "../visuals.tsx";
 import { NotFoundPage } from "./NotFound.tsx";
@@ -70,6 +70,8 @@ export function AboutPage() {
 export function KnowledgePage() {
   useTitle("База знаний");
   return (
+    <>
+    <img className="section-hero" src={gallerySrc("close")} alt="" loading="lazy" decoding="async" />
     <div className="wrap section">
       <Crumb items={[{ label: "База знаний" }]} />
       <h1>База знаний</h1>
@@ -100,12 +102,15 @@ export function KnowledgePage() {
       </div>
       <h2>По аудитории</h2>
       <div className="grid-3">
-        <Link className="tile" to="/clients"><h2>Клиентам</h2><p>Выбор, комнаты, уход.</p></Link>
+        <Link className="tile" to="/private-buyers"><h2>Частным покупателям</h2><p>Выбор, комнаты, уход.</p></Link>
         <Link className="tile" to="/masters"><h2>Мастерам</h2><p>Слои, ошибки, обучение.</p></Link>
         <Link className="tile" to="/designers"><h2>Дизайнерам</h2><p>Спецификация и фактуры.</p></Link>
+        <Link className="tile" to="/contractors"><h2>Подрядным организациям</h2><p>Объёмы, техкарты, бригада.</p></Link>
+        <Link className="tile" to="/builders"><h2>Строительным компаниям</h2><p>Фасад, интерьер, тендер.</p></Link>
       </div>
       <p><Link to="/library">Библиотека документов</Link></p>
     </div>
+    </>
   );
 }
 
@@ -317,6 +322,8 @@ export function DealersPage() {
   }
 
   return (
+    <>
+    <img className="section-hero" src={gallerySrc("warm")} alt="" loading="lazy" decoding="async" />
     <div className="wrap section narrow">
       <Crumb items={[{ label: "Стать партнёром" }]} />
       <h1>Стать партнёром</h1>
@@ -330,6 +337,7 @@ export function DealersPage() {
         </button>
       </form>
     </div>
+    </>
   );
 }
 
@@ -511,7 +519,9 @@ const mapGroups = [
     title: "Выбор и покупка",
     links: [
       ["/catalog", "Каталог"],
-      ["/clients", "Клиентам"],
+      ["/private-buyers", "Частным покупателям"],
+      ["/contractors", "Подрядным организациям"],
+      ["/builders", "Строительным компаниям"],
       ["/masters", "Мастерам"],
       ["/masters/certified", "Сертифицированные мастера"],
       ["/designers", "Дизайнерам"],

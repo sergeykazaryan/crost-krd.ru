@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { brand } from "../brand.ts";
 import { productBySlug, projects } from "../data.ts";
-import { media, productImage } from "../media.ts";
+import { media, productGalleryId } from "../media.ts";
+import { Photo } from "../components/Photo.tsx";
 import { BuyingPath } from "../components/LeadForm.tsx";
 import { limePages } from "../content/structure.ts";
 import { useTitle } from "../ui.tsx";
@@ -13,18 +14,12 @@ const featured = [
   ["kvarcevyy-grunt", "Грунт на известковой основе с мраморным песком"],
 ] as const;
 
-const workPhotos: Record<string, string> = {
-  "zhk-fusion": media.works.fusion,
-  "zhk-golden": media.works.golden,
-  "zhk-klassika": media.works.classic,
-};
-
 export function HomePage() {
   useTitle("CROST | Декоративная штукатурка");
   return (
     <>
       <section className="brand-hero">
-        <img className="hero-sky" src={media.catalog.banner} alt="" />
+        <Photo id="close" className="hero-sky" alt="Крупный план известковой фактуры Crost" priority sizes="100vw" />
         <div className="hero-shade" />
         <div className="wrap hero-copy">
           <p className="kicker">Краснодар · известковые покрытия</p>
@@ -39,19 +34,19 @@ export function HomePage() {
 
       <section className="wrap section">
         <p className="kicker">Для кого</p>
-        <h2>Три входа в одну известь</h2>
-        <div className="grid-3 audience-grid">
-          <Link className="audience-card" to="/clients">
-            <img src={media.home.company} alt="" />
+        <h2>Пять входов в одну известь</h2>
+        <div className="audience-grid">
+          <Link className="audience-card" to="/private-buyers">
+            <Photo id="interior" alt="" sizes="(max-width: 720px) 100vw, 33vw" />
             <div>
-              <p className="kicker">Клиентам</p>
+              <p className="kicker">Частным покупателям</p>
               <h3>Стена, которая дышит и остаётся спокойной</h3>
               <p>Фактура, уход и понятная цена за метр.</p>
               <span>Смотреть направление</span>
             </div>
           </Link>
           <Link className="audience-card" to="/masters">
-            <img src={media.home.school} alt="" />
+            <Photo id="close" alt="" sizes="(max-width: 720px) 100vw, 33vw" />
             <div>
               <p className="kicker">Мастерам</p>
               <h3>Научиться класть известь в шоуруме</h3>
@@ -60,12 +55,30 @@ export function HomePage() {
             </div>
           </Link>
           <Link className="audience-card" to="/designers">
-            <img src={media.catalog.marble} alt="" />
+            <Photo id="marble" alt="" sizes="(max-width: 720px) 100vw, 33vw" />
             <div>
               <p className="kicker">Дизайнерам</p>
               <h3>Фактуры и спецификация для проекта</h3>
               <p>Коллекции, JPG и запрос образцов.</p>
               <span>Собрать папку</span>
+            </div>
+          </Link>
+          <Link className="audience-card" to="/contractors">
+            <Photo id="sand" alt="" sizes="(max-width: 720px) 100vw, 50vw" />
+            <div>
+              <p className="kicker">Подрядным организациям</p>
+              <h3>Объём, техкарты и обучение бригады</h3>
+              <p>Поставка и сопровождение. Условия — уточняется.</p>
+              <span>Запросить условия</span>
+            </div>
+          </Link>
+          <Link className="audience-card" to="/builders">
+            <Photo id="stone" alt="" sizes="(max-width: 720px) 100vw, 50vw" />
+            <div>
+              <p className="kicker">Строительным компаниям</p>
+              <h3>Системы для жилых и общественных зданий</h3>
+              <p>Фасад, интерьер и пакет для проекта.</p>
+              <span>Обсудить объект</span>
             </div>
           </Link>
         </div>
@@ -105,14 +118,14 @@ export function HomePage() {
             <Link to="/about">[ Мероприятия и обучение от компании ]</Link>
           </p>
         </div>
-        <img src={media.home.company} alt="Фактура декоративной штукатурки Crost" />
+        <Photo id="interior" alt="Интерьер с декоративной штукатуркой Crost" sizes="(max-width: 720px) 100vw, 45vw" />
       </section>
 
       <section className="wrap section">
         <h2 className="display">Мероприятия и обучение от компании</h2>
         <div className="grid-2">
           <article className="feature-card">
-            <img src={media.home.school} alt="Школа мастеров Crost" />
+            <Photo id="blush" alt="Фактура известковой штукатурки" sizes="(max-width: 720px) 100vw, 40vw" />
             <div>
               <h3>Школа мастеров</h3>
               <p>Полноценные курсы для повышения квалификации или освоения новой профессии.</p>
@@ -120,7 +133,7 @@ export function HomePage() {
             </div>
           </article>
           <article className="feature-card">
-            <img src={media.works.golden} alt="" />
+            <Photo id="warm" alt="Фактура покрытия" sizes="(max-width: 720px) 100vw, 40vw" />
             <div>
               <h3>Мастер-классы</h3>
               <p>Расписание ближайших мастер-классов и запись на них.</p>
@@ -143,7 +156,7 @@ export function HomePage() {
             if (!product) return null;
             return (
               <Link key={slug} to={`/catalog/${slug}`} className="shelf-card">
-                <img src={productImage(slug)} alt="" />
+                <Photo id={productGalleryId(slug)} alt="" sizes="(max-width: 720px) 100vw, 25vw" />
                 <h3>{product.name}</h3>
                 <p>{line}</p>
               </Link>
@@ -164,7 +177,7 @@ export function HomePage() {
         <div className="grid-3">
           {projects.map((project) => (
             <Link key={project.slug} to={`/projects/${project.slug}`} className="work-card">
-              <img src={workPhotos[project.slug] ?? media.works.classic} alt="" />
+              <Photo id={project.slug === "zhk-fusion" ? "interior" : project.slug === "zhk-golden" ? "stone" : "marble"} alt="" sizes="(max-width: 720px) 100vw, 30vw" />
               <p className="kicker">[ Жилой комплекс ]</p>
               <h3>{project.title}</h3>
               <p>{project.year}</p>

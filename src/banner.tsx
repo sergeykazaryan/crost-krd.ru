@@ -11,7 +11,7 @@ export function PageBanner({
 }) {
   return (
     <section className="page-banner">
-      <img className="page-banner-photo" src={image} alt="" />
+      <img className="page-banner-photo" src={image} alt="" loading="lazy" decoding="async" />
       <div className="page-banner-copy">
         <img className="wordmark" src={media.brand.wordmark} alt="CROST" />
         <h1>{title}</h1>

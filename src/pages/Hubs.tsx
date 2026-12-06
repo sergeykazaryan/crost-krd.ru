@@ -15,6 +15,7 @@ import {
   techCards,
 } from "../content/structure.ts";
 import { Crumb } from "../ui.tsx";
+import { gallerySrc } from "../media.ts";
 import { useSeo } from "../seo.ts";
 import { NotFoundPage } from "./NotFound.tsx";
 
@@ -23,28 +24,33 @@ function Shell({
   description,
   crumb,
   parent,
+  image,
   children,
 }: {
   title: string;
   description: string;
   crumb: string;
   parent?: { label: string; to: string };
+  image?: string;
   children: ReactNode;
 }) {
   useSeo(title, description);
   return (
+    <>
+    {image ? <img className="section-hero" src={image} alt="" loading="lazy" decoding="async" /> : null}
     <div className="wrap section">
       <Crumb items={parent ? [parent, { label: crumb }] : [{ label: crumb }]} />
       <h1>{title}</h1>
       <p className="lead">{description}</p>
       {children}
     </div>
+    </>
   );
 }
 
 export function LimeHubPage() {
   return (
-    <Shell title="Известь" description="Вход в известковые штукатурки и краски CROST: что это, зачем, сравнение и выбор фактуры." crumb="Известь" parent={{ label: "База знаний", to: "/knowledge" }}>
+    <Shell title="Известь" description="Вход в известковые штукатурки и краски CROST: что это, зачем, сравнение и выбор фактуры." crumb="Известь" parent={{ label: "База знаний", to: "/knowledge" }} image={gallerySrc("close")}>
       <ul className="sheet-list">
         {limePages.map((page) => (
           <li key={page.slug}>
@@ -111,7 +117,7 @@ export function LimeTopicPage() {
 
 export function ClientsPage() {
   return (
-    <Shell title="Клиентам" description="Как выбрать известковое покрытие, из чего складывается цена и как за ним ухаживать." crumb="Клиентам">
+    <Shell title="Частным покупателям" description="Как выбрать известковое покрытие, из чего складывается цена и как за ним ухаживать." crumb="Частным покупателям" image={gallerySrc("interior")}>
       <h2>Как выбрать</h2>
       <p>Комната, свет, образец, шоурум. Карточка материала говорит, где слой уместен. Если допуска нет — «уточняется».</p>
       <h2>Цена за м²</h2>
@@ -128,7 +134,7 @@ export function ClientsPage() {
       <ul className="sheet-list">
         {rooms.map((room) => (
           <li key={room.slug}>
-            <Link to={`/clients/${room.slug}`}>{room.title}</Link>
+            <Link to={`/private-buyers/${room.slug}`}>{room.title}</Link>
           </li>
         ))}
       </ul>
@@ -147,7 +153,7 @@ export function ClientRoomPage() {
   if (!item) return <NotFoundPage />;
   return (
     <div className="wrap section">
-      <Crumb items={[{ label: "Клиентам", to: "/clients" }, { label: item.title }]} />
+      <Crumb items={[{ label: "Частным покупателям", to: "/private-buyers" }, { label: item.title }]} />
       <h1>{item.title}</h1>
       <p>Подбор фактуры для «{item.title}». Ограничения по влаге и фасаду смотрите в карточке материала. Примеры интерьера — «уточняется».</p>
       <Link to="/textures">Открыть каталог фактур</Link>
@@ -158,7 +164,7 @@ export function ClientRoomPage() {
 
 export function MastersPage() {
   return (
-    <Shell title="Мастерам" description="Ступени обучения, карты технологии, ошибки и запись в программу." crumb="Мастерам">
+    <Shell title="Мастерам" description="Ступени обучения, карты технологии, ошибки и запись в программу." crumb="Мастерам" image={gallerySrc("blush")}>
       <h2>Программа</h2>
       <ol className="steps">
         {masterSteps.map((step) => (
@@ -212,7 +218,7 @@ export function CertifiedMastersPage() {
 
 export function DesignersLandingPage() {
   return (
-    <Shell title="Дизайнерам" description="Спецификации, файлы фактур, коллекции и образцы для проекта." crumb="Дизайнерам">
+    <Shell title="Дизайнерам" description="Спецификации, файлы фактур, коллекции и образцы для проекта." crumb="Дизайнерам" image={gallerySrc("marble")}>
       <h2>Спецификация</h2>
       <p>В проект кладут имя материала, фактуру, грунт и защиту. PDF спецификации — «уточняется».</p>
       <h2>Файлы фактур</h2>
@@ -235,6 +241,44 @@ export function DesignersLandingPage() {
   );
 }
 
+export function ContractorsPage() {
+  return (
+    <Shell title="Подрядным организациям" description="Поставка известковых материалов CROST для бригад и отделочных компаний. Цифры условий — «уточняется»." crumb="Подрядным организациям" image={gallerySrc("sand")}>
+      <h2>Объёмы и поставка</h2>
+      <p>Оптовая цена, минимальная партия и срок поставки — уточняется.</p>
+      <h2>Сопровождение на объекте</h2>
+      <p>Техническая поддержка и шеф-монтаж — уточняется.</p>
+      <h2>Техкарты и системы</h2>
+      <p>Грунт PRIMER LIME и декоративные составы линейки. Толщина, слои и температура — уточняется. <Link to="/knowledge">База знаний</Link>.</p>
+      <h2>Обучение бригады</h2>
+      <p>Мастер-класс в шоуруме и аттестация. Даты набора — уточняется. <Link to="/masters">Программа для мастеров</Link>.</p>
+      <h2>Образцы и пробные участки</h2>
+      <p>Выкрас и пробный метр на объекте. Стоимость — уточняется.</p>
+      <h2>Документы</h2>
+      <p>Сертификаты, техлисты и спецификации — файлы «уточняется». <Link to="/library">Библиотека</Link>.</p>
+      <LeadForm type="estimate" roleDefault="contractor" title="Запрос сметы и коммерческого предложения" noteLabel="Объём и объект" />
+    </Shell>
+  );
+}
+
+export function BuildersPage() {
+  return (
+    <Shell title="Строительным компаниям" description="Известковые системы CROST для фасадов и интерьеров жилых комплексов и общественных зданий. Цифры — «уточняется»." crumb="Строительным компаниям" image={gallerySrc("stone")}>
+      <h2>Системы для фасада и интерьера</h2>
+      <p>Линейка известковых штукатурок и краски OREOL LIME. Допуск на фасад конкретной банки — уточняется.</p>
+      <h2>Спецификация для проекта и тендера</h2>
+      <p>Имя материала, грунт и фактура. Готовый текст для ведомости — уточняется.</p>
+      <h2>Сертификаты и пожарная безопасность</h2>
+      <p>Класс пожарной безопасности партии — уточняется. <Link to="/certificates">Сертификаты</Link>.</p>
+      <h2>Логистика</h2>
+      <p>График поставки на объект и отгрузка — уточняется.</p>
+      <h2>Объекты</h2>
+      <p>ЖК FUSION, ЖК Голден Сити, ЖК Классика — с сайта завода. Краснодарские реализации — заглушка. <Link to="/projects">Работы</Link>.</p>
+      <LeadForm type="object" roleDefault="builder" title="Запрос по проекту" noteLabel="Объект и стадия" />
+    </Shell>
+  );
+}
+
 export function LibraryPage() {
   const [type, setType] = useState("all");
   const [audience, setAudience] = useState("all");
@@ -245,7 +289,7 @@ export function LibraryPage() {
     [type, audience],
   );
   return (
-    <Shell title="Библиотека" description="Техлисты, сертификаты, каталоги, прайс, гайды и уход. Файлы, которых нет, помечены «уточняется»." crumb="Библиотека">
+    <Shell title="Библиотека" description="Техлисты, сертификаты, каталоги, прайс, гайды и уход. Файлы, которых нет, помечены «уточняется»." crumb="Библиотека" image={gallerySrc("linen")}>
       <div className="btn-row">
         <button type="button" className={type === "all" ? "chip active" : "chip"} onClick={() => setType("all")}>
           Все типы

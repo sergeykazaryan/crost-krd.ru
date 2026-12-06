@@ -48,6 +48,8 @@ import {
   CertifiedMastersPage,
   ClientRoomPage,
   ClientsPage,
+  BuildersPage,
+  ContractorsPage,
   DesignersLandingPage,
   LibraryPage,
   LimeHubPage,
@@ -85,10 +87,14 @@ export default function App() {
             <Route path="effects" element={<EffectsPage />} />
             <Route path="effects/:slug" element={<EffectPage />} />
             <Route path="trends" element={<TrendsPage />} />
-            <Route path="clients" element={<ClientsPage />} />
-            <Route path="clients/:room" element={<ClientRoomPage />} />
+            <Route path="private-buyers" element={<ClientsPage />} />
+            <Route path="private-buyers/:room" element={<ClientRoomPage />} />
+            <Route path="clients" element={<Navigate to="/private-buyers" replace />} />
+            <Route path="clients/*" element={<LegacyRedirect from="/clients" to="/private-buyers" />} />
             <Route path="masters" element={<MastersPage />} />
             <Route path="masters/certified" element={<CertifiedMastersPage />} />
+            <Route path="contractors" element={<ContractorsPage />} />
+            <Route path="builders" element={<BuildersPage />} />
             <Route path="designers" element={<DesignersLandingPage />} />
             <Route path="designers/cards" element={<DesignersPage />} />
             <Route path="library" element={<LibraryPage />} />

@@ -14,9 +14,11 @@ export type LeadType =
   | "master"
   | "designer"
   | "download"
-  | "contact";
+  | "contact"
+  | "estimate"
+  | "object";
 
-export type LeadRole = "client" | "master" | "designer" | "architect" | "foreman" | "other";
+export type LeadRole = "client" | "master" | "designer" | "architect" | "foreman" | "contractor" | "builder" | "other";
 
 export type LeadDraft = {
   type: LeadType;

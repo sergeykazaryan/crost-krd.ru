@@ -120,6 +120,8 @@ export const libraryDocs = [
   { id: "price-1", title: "Прайс", type: "price", audience: "all", gated: true },
   { id: "guide-1", title: "Гайд по нанесению", type: "guide", audience: "master", gated: false },
   { id: "care-1", title: "Уход за известковым слоем", type: "care", audience: "client", gated: false },
+  { id: "crew-1", title: "Карты для бригады", type: "guide", audience: "contractor", gated: false },
+  { id: "tender-1", title: "Пакет для тендера", type: "tech", audience: "builder", gated: false },
 ] as const;
 
 export const libraryTypes = [
@@ -133,16 +135,18 @@ export const libraryTypes = [
 
 export const libraryAudiences = [
   ["all", "Все"],
-  ["client", "Клиентам"],
+  ["client", "Частным покупателям"],
   ["master", "Мастерам"],
   ["designer", "Дизайнерам"],
+  ["contractor", "Подрядным организациям"],
+  ["builder", "Строительным компаниям"],
 ] as const;
 
 export const tryRooms = [
-  { id: "hall", title: "Холл", image: "/images/works/fusion.jpg" },
-  { id: "room", title: "Комната", image: "/images/home/company.jpg" },
-  { id: "object", title: "Объект", image: "/images/works/golden.jpeg" },
-  { id: "detail", title: "Крупный план", image: "/images/works/classic.jpg" },
+  { id: "hall", title: "Холл", image: "/images/gallery/interior-1280.webp" },
+  { id: "room", title: "Комната", image: "/images/gallery/blush-1280.webp" },
+  { id: "object", title: "Объект", image: "/images/gallery/stone-1280.webp" },
+  { id: "detail", title: "Крупный план", image: "/images/gallery/close-1280.webp" },
 ] as const;
 
 export const showroomLine = `${contacts.showroom.address}. ${contacts.hours}.`;

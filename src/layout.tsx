@@ -19,11 +19,13 @@ export function Layout() {
   const location = useLocation();
   const [menu, setMenu] = useState(false);
   const [assort, setAssort] = useState(false);
+  const [who, setWho] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     setMenu(false);
     setAssort(false);
+    setWho(false);
   }, [location.pathname, location.search]);
 
   useEffect(() => {
@@ -40,6 +42,7 @@ export function Layout() {
       if (event.key === "Escape") {
         setMenu(false);
         setAssort(false);
+        setWho(false);
       }
     }
     window.addEventListener("keydown", onKey);
@@ -47,6 +50,7 @@ export function Layout() {
   }, []);
 
   const catalogOn = location.pathname.startsWith("/catalog") || location.pathname.startsWith("/textures");
+  const whoOn = ["/private-buyers", "/masters", "/designers", "/contractors", "/builders"].some((path) => location.pathname === path || location.pathname.startsWith(`${path}/`));
   return (
     <div className="page">
       <a className="skip" href="#content">
@@ -73,9 +77,20 @@ export function Layout() {
                 </div>
               ) : null}
             </div>
-            <NavLink to="/clients" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>Клиентам</NavLink>
-            <NavLink to="/masters" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>Мастерам</NavLink>
-            <NavLink to="/designers" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>Дизайнерам</NavLink>
+            <div className={`dropdown ${who ? "open" : ""}`}>
+              <button type="button" className={whoOn ? "nav-link active" : "nav-link"} aria-expanded={who} onClick={() => { setWho((value) => !value); setAssort(false); }}>
+                Для кого
+              </button>
+              {who ? (
+                <div className="dropdown-panel" role="menu">
+                  <Link to="/private-buyers">Частным покупателям</Link>
+                  <Link to="/masters">Мастерам</Link>
+                  <Link to="/designers">Дизайнерам</Link>
+                  <Link to="/contractors">Подрядным организациям</Link>
+                  <Link to="/builders">Строительным компаниям</Link>
+                </div>
+              ) : null}
+            </div>
             <NavLink to="/contacts" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>Шоурум</NavLink>
           </nav>
           <div className="header-tools">
@@ -96,8 +111,10 @@ export function Layout() {
             <Link to="/knowledge/lime/vs-acrylic">Известь или акрил</Link>
             <Link to="/knowledge/lime/myths">Мифы</Link>
             <Link to="/knowledge/lime/texture">Как выбрать фактуру</Link>
-            <Link to="/clients">Клиентам</Link>
+            <Link to="/private-buyers">Частным покупателям</Link>
             <Link to="/masters">Мастерам</Link>
+            <Link to="/contractors">Подрядным организациям</Link>
+            <Link to="/builders">Строительным компаниям</Link>
             <Link to="/masters/certified">Сертифицированные мастера</Link>
             <Link to="/designers">Дизайнерам</Link>
             <Link to="/library">Библиотека</Link>
@@ -174,8 +191,10 @@ export function Layout() {
             <Link to="/samples">Образцы</Link>
             <Link to="/effects">Эффекты</Link>
             <Link to="/knowledge">База знаний</Link>
-            <Link to="/clients">Клиентам</Link>
+            <Link to="/private-buyers">Частным покупателям</Link>
             <Link to="/masters">Мастерам</Link>
+            <Link to="/contractors">Подрядным организациям</Link>
+            <Link to="/builders">Строительным компаниям</Link>
             <Link to="/designers">Дизайнерам</Link>
             <Link to="/library">Библиотека</Link>
           </div>

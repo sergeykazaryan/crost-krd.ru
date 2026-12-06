@@ -357,7 +357,11 @@ textarea { resize: vertical; }
 .float-panel { display: flex; gap: 0.4rem; }
 .float-panel a, .float-toggle { width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--clay); color: #f7f3ec; border: 0; text-decoration: none; }
 .mobile-contact-bar { display: none; }
+.audience-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.4rem; }
+.audience-grid .audience-card:nth-child(-n + 3) { grid-column: span 2; }
+.audience-grid .audience-card:nth-child(n + 4) { grid-column: span 3; }
 .audience-card { display: grid; color: inherit; text-decoration: none; background: var(--paper); }
+.section-hero { width: 100%; height: min(52vh, 560px); object-fit: cover; display: block; }
 .audience-card img { width: 100%; height: 280px; object-fit: cover; }
 .audience-card div { padding: 1.1rem 0.2rem 0.4rem; }
 .audience-card span { letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.72rem; }
@@ -384,11 +388,12 @@ textarea { resize: vertical; }
 }
 
 @media (max-width: 720px) {
-  .grid-2, .grid-3, .grid-4, .entry-row, .fields.two, .fields.three, .split, .specs div, .section-head, .footer-bottom, .line, .sheet-list li, .company-split, .cert-row, .feature-card {
+  .grid-2, .grid-3, .grid-4, .audience-grid, .entry-row, .fields.two, .fields.three, .split, .specs div, .section-head, .footer-bottom, .line, .sheet-list li, .company-split, .cert-row, .feature-card {
     grid-template-columns: 1fr;
     display: grid;
   }
   .brand-hero { min-height: 520px; }
+  .audience-grid .audience-card { grid-column: auto; }
   .buy-path { grid-template-columns: 1fr; }
   .page-badge { width: 84px; }
   .split, .section-head, .footer-bottom, .line, .sheet-list li { display: grid; }

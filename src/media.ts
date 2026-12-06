@@ -55,22 +55,50 @@ export const media = {
     "zashchitnyy-lak": asset("/images/products/lacquer/cover.png"),
   } as Record<string, string>,
   textures: {
-    travertine: asset("/images/products/travertin/cover.png"),
-    marmorino: asset("/images/products/marmo/cover.png"),
-    venetian: asset("/images/products/veneziana-lime/cover.png"),
-    microcement: asset("/images/products/senator-fine/cover.png"),
-    silk: asset("/images/products/eterna/cover.png"),
-    concrete: asset("/images/products/senator/cover.png"),
-    suede: asset("/images/products/plaster/cover.png"),
-    sand: asset("/images/products/relief/cover.png"),
-    limepaint: asset("/images/products/oreol-lime/cover.png"),
-    glaze: asset("/images/products/glaze/cover.png"),
-    primer: asset("/images/products/primer-lime/cover.png"),
-    wax: asset("/images/products/wax/cover.png"),
-    lacquer: asset("/images/products/lacquer/cover.png"),
+    travertine: asset("/images/gallery/close-1280.webp"),
+    marmorino: asset("/images/gallery/marble-1280.webp"),
+    venetian: asset("/images/gallery/blush-1280.webp"),
+    microcement: asset("/images/gallery/cool-1280.webp"),
+    silk: asset("/images/gallery/warm-1280.webp"),
+    concrete: asset("/images/gallery/sand-1280.webp"),
+    suede: asset("/images/gallery/clay-1280.webp"),
+    sand: asset("/images/gallery/linen-1280.webp"),
+    limepaint: asset("/images/gallery/stone-1280.webp"),
+    glaze: asset("/images/gallery/warm-1280.webp"),
+    primer: asset("/images/gallery/stone-1280.webp"),
+    wax: asset("/images/gallery/linen-1280.webp"),
+    lacquer: asset("/images/gallery/cool-1280.webp"),
   } as Record<string, string>,
 };
 
+const productGallery: Record<string, string> = {
+  "izvestkovyy-travertin": "close",
+  "akrilovyy-art-beton": "sand",
+  "akrilovyy-mikrotsement": "cool",
+  "izvestkovyy-marmorino": "marble",
+  "izvestkovaya-venetsianka": "blush",
+  "akrilovyy-mokryy-shelk": "warm",
+  "akrilovaya-zamsha": "clay",
+  "akrilovyy-pesok": "linen",
+  veneziana: "marble",
+  "plaster-fine": "cool",
+  "relief-fine": "linen",
+  "izvestkovaya-kraska": "stone",
+  "kvarcevyy-grunt": "stone",
+};
+
+export function gallerySrc(id: string, width = 1280): string {
+  return asset(`/images/gallery/${id}-${width}.webp`);
+}
+
+export function gallerySet(id: string): string {
+  return [640, 1280, 1920].map((width) => `${gallerySrc(id, width)} ${width}w`).join(", ");
+}
+
 export function productImage(slug: string): string {
-  return media.products[slug] ?? media.catalog.marble;
+  return gallerySrc(productGallery[slug] ?? "close");
+}
+
+export function productGalleryId(slug: string): string {
+  return productGallery[slug] ?? "close";
 }
