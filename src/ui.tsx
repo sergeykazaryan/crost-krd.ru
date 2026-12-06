@@ -123,9 +123,7 @@ export function validateCustomer(
 }
 
 export function ProductCard({ product }: { product: Product }) {
-  const cart = useCart();
   const pack = product.packs[0];
-  const [note, setNote] = useState("");
   const category = categories.find((item) => item.id === product.category);
   return (
     <article className="product-card">
@@ -143,27 +141,6 @@ export function ProductCard({ product }: { product: Product }) {
           <span> за {pack.kg} кг</span>
         </p>
         <p className="muted">от {rub(fromPricePerSqm(product))} / м² · {product.packs.map((item) => `${item.kg} кг`).join(", ")}</p>
-        {product.inStock ? (
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={() => {
-              cart.add({ slug: product.slug, packKg: pack.kg, qty: 1 });
-              setNote("В корзине");
-            }}
-          >
-            В корзину · {pack.kg} кг
-          </button>
-        ) : (
-          <Link className="btn btn-primary" to={`/order?type=invoice&material=${product.slug}&pack=${pack.kg}&qty=1`}>
-            Заказать
-          </Link>
-        )}
-        {note ? (
-          <p className="hint">
-            {note}. <Link to="/cart">Перейти</Link>
-          </p>
-        ) : null}
       </div>
     </article>
   );

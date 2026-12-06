@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { ActionRow, BuyingPath, LeadForm } from "../components/LeadForm.tsx";
+import { LeadForm } from "../components/LeadForm.tsx";
+import { NextStop, StoryFigure } from "../components/Story.tsx";
 import {
   compareRows,
   libraryAudiences,
@@ -15,7 +16,6 @@ import {
   techCards,
 } from "../content/structure.ts";
 import { Crumb } from "../ui.tsx";
-import { gallerySrc } from "../media.ts";
 import { useSeo } from "../seo.ts";
 import { NotFoundPage } from "./NotFound.tsx";
 
@@ -24,33 +24,36 @@ function Shell({
   description,
   crumb,
   parent,
-  image,
+  imageId,
+  next,
   children,
 }: {
   title: string;
   description: string;
   crumb: string;
   parent?: { label: string; to: string };
-  image?: string;
+  imageId?: string;
+  next?: { to: string; label: string };
   children: ReactNode;
 }) {
   useSeo(title, description);
   return (
     <>
-    {image ? <img className="section-hero" src={image} alt="" loading="lazy" decoding="async" /> : null}
-    <div className="wrap section">
+    {imageId ? <StoryFigure id={imageId} alt="" /> : null}
+    <article className="story-passage">
       <Crumb items={parent ? [parent, { label: crumb }] : [{ label: crumb }]} />
       <h1>{title}</h1>
       <p className="lead">{description}</p>
       {children}
-    </div>
+      {next ? <NextStop to={next.to}>{next.label}</NextStop> : null}
+    </article>
     </>
   );
 }
 
 export function LimeHubPage() {
   return (
-    <Shell title="Известь" description="Вход в известковые штукатурки и краски CROST: что это, зачем, сравнение и выбор фактуры." crumb="Известь" parent={{ label: "База знаний", to: "/knowledge" }} image={gallerySrc("close")}>
+    <Shell title="Известь" description="Вход в известковые штукатурки и краски CROST: что это, зачем, сравнение и выбор фактуры." crumb="Известь" parent={{ label: "База знаний", to: "/knowledge" }} imageId="close" next={{ to: "/knowledge/lime/what", label: "Что такое известь" }}>
       <ul className="sheet-list">
         {limePages.map((page) => (
           <li key={page.slug}>
@@ -64,8 +67,6 @@ export function LimeHubPage() {
         <Link to="/knowledge/lime/foreman">прораб</Link>, <Link to="/knowledge/lime/designer">дизайнер</Link>,{" "}
         <Link to="/knowledge/lime/specifier">проектировщик</Link>.
       </p>
-      <BuyingPath />
-      <ActionRow />
     </Shell>
   );
 }
@@ -76,6 +77,12 @@ export function LimeTopicPage() {
   const page = limePages.find((item) => item.slug === topic);
   useSeo(page?.title ?? "Известь", page?.description ?? "");
   if (!page) return <NotFoundPage />;
+  const flow = ["what", "why", "vs-acrylic", "myths", "texture"];
+  const index = flow.indexOf(page.slug);
+  const next =
+    index >= 0 && index < flow.length - 1
+      ? { to: `/knowledge/lime/${flow[index + 1]}`, label: "Дальше по извести" }
+      : { to: "/textures", label: "К фактурам" };
   return (
     <div className="wrap section">
       <Crumb items={[{ label: "База знаний", to: "/knowledge" }, { label: "Известь", to: "/knowledge/lime" }, { label: page.title }]} />
@@ -110,14 +117,14 @@ export function LimeTopicPage() {
         </ul>
       )}
       <p className="banner">Шоурум: {showroomLine}</p>
-      <ActionRow />
+      <NextStop to={next.to}>{next.label}</NextStop>
     </div>
   );
 }
 
 export function ClientsPage() {
   return (
-    <Shell title="Частным покупателям" description="Как выбрать известковое покрытие, из чего складывается цена и как за ним ухаживать." crumb="Частным покупателям" image={gallerySrc("interior")}>
+    <Shell title="Частным покупателям" description="Как выбрать известковое покрытие, из чего складывается цена и как за ним ухаживать." crumb="Частным покупателям" imageId="interior" next={{ to: "/textures", label: "К фактурам" }}>
       <h2>Как выбрать</h2>
       <p>Комната, свет, образец, шоурум. Карточка материала говорит, где слой уместен. Если допуска нет — «уточняется».</p>
       <h2>Цена за м²</h2>
@@ -140,8 +147,6 @@ export function ClientsPage() {
       </ul>
       <h2>Объекты до и после</h2>
       <p className="banner">Фото Краснодара до и после — заглушка. Съёмки не переданы.</p>
-      <BuyingPath />
-      <ActionRow />
     </Shell>
   );
 }
@@ -156,15 +161,14 @@ export function ClientRoomPage() {
       <Crumb items={[{ label: "Частным покупателям", to: "/private-buyers" }, { label: item.title }]} />
       <h1>{item.title}</h1>
       <p>Подбор фактуры для «{item.title}». Ограничения по влаге и фасаду смотрите в карточке материала. Примеры интерьера — «уточняется».</p>
-      <Link to="/textures">Открыть каталог фактур</Link>
-      <ActionRow />
+      <NextStop to="/textures">К фактурам</NextStop>
     </div>
   );
 }
 
 export function MastersPage() {
   return (
-    <Shell title="Мастерам" description="Ступени обучения, карты технологии, ошибки и запись в программу." crumb="Мастерам" image={gallerySrc("blush")}>
+    <Shell title="Мастерам" description="Ступени обучения, карты технологии, ошибки и запись в программу." crumb="Мастерам" imageId="close" next={{ to: "/school", label: "Школа мастеров" }}>
       <h2>Программа</h2>
       <ol className="steps">
         {masterSteps.map((step) => (
@@ -218,7 +222,7 @@ export function CertifiedMastersPage() {
 
 export function DesignersLandingPage() {
   return (
-    <Shell title="Дизайнерам" description="Спецификации, файлы фактур, коллекции и образцы для проекта." crumb="Дизайнерам" image={gallerySrc("marble")}>
+    <Shell title="Дизайнерам" description="Спецификации, файлы фактур, коллекции и образцы для проекта." crumb="Дизайнерам" imageId="marble" next={{ to: "/library", label: "В библиотеку" }}>
       <h2>Спецификация</h2>
       <p>В проект кладут имя материала, фактуру, грунт и защиту. PDF спецификации — «уточняется».</p>
       <h2>Файлы фактур</h2>
@@ -236,14 +240,13 @@ export function DesignersLandingPage() {
       <h2>Образцы</h2>
       <p>Образцы для проекта бесплатно не обещаны: цена и условия — «уточняется». Форма ниже фиксирует запрос.</p>
       <LeadForm type="designer" roleDefault="designer" title="Партнёрство и образцы для проекта" />
-      <ActionRow />
     </Shell>
   );
 }
 
 export function ContractorsPage() {
   return (
-    <Shell title="Подрядным организациям" description="Поставка известковых материалов CROST для бригад и отделочных компаний. Цифры условий — «уточняется»." crumb="Подрядным организациям" image={gallerySrc("sand")}>
+    <Shell title="Подрядным организациям" description="Поставка известковых материалов CROST для бригад и отделочных компаний. Цифры условий — «уточняется»." crumb="Подрядным организациям" imageId="stone" next={{ to: "/contacts", label: "В шоурум" }}>
       <h2>Объёмы и поставка</h2>
       <p>Оптовая цена, минимальная партия и срок поставки — уточняется.</p>
       <h2>Сопровождение на объекте</h2>
@@ -263,7 +266,7 @@ export function ContractorsPage() {
 
 export function BuildersPage() {
   return (
-    <Shell title="Строительным компаниям" description="Известковые системы CROST для фасадов и интерьеров жилых комплексов и общественных зданий. Цифры — «уточняется»." crumb="Строительным компаниям" image={gallerySrc("stone")}>
+    <Shell title="Строительным компаниям" description="Известковые системы CROST для фасадов и интерьеров жилых комплексов и общественных зданий. Цифры — «уточняется»." crumb="Строительным компаниям" imageId="interior" next={{ to: "/projects", label: "К работам" }}>
       <h2>Системы для фасада и интерьера</h2>
       <p>Линейка известковых штукатурок и краски OREOL LIME. Допуск на фасад конкретной банки — уточняется.</p>
       <h2>Спецификация для проекта и тендера</h2>
@@ -289,7 +292,7 @@ export function LibraryPage() {
     [type, audience],
   );
   return (
-    <Shell title="Библиотека" description="Техлисты, сертификаты, каталоги, прайс, гайды и уход. Файлы, которых нет, помечены «уточняется»." crumb="Библиотека" image={gallerySrc("linen")}>
+    <Shell title="Библиотека" description="Техлисты, сертификаты, каталоги, прайс, гайды и уход. Файлы, которых нет, помечены «уточняется»." crumb="Библиотека" imageId="marble" next={{ to: "/contacts", label: "Спросить в шоуруме" }}>
       <div className="btn-row">
         <button type="button" className={type === "all" ? "chip active" : "chip"} onClick={() => setType("all")}>
           Все типы
@@ -340,8 +343,7 @@ export function VenetianLandingPage() {
         <Link to="/catalog/izvestkovaya-venetsianka">Карточка VENEZIANA LIME</Link>
       </p>
       <p>{showroomLine}</p>
-      <BuyingPath />
-      <ActionRow material="izvestkovaya-venetsianka" />
+      <NextStop to="/catalog/izvestkovaya-venetsianka">Карточка VENEZIANA LIME</NextStop>
     </div>
   );
 }
@@ -449,8 +451,6 @@ export function ProductTabs({
           </div>
         </div>
       ) : null}
-      <BuyingPath />
-      <ActionRow material={slug} />
     </section>
   );
 }

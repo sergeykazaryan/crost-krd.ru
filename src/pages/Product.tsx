@@ -10,6 +10,7 @@ import {
 } from "../data.ts";
 import { findPack, fromPricePerSqm, packPricePerSqm, rub } from "../logic.ts";
 import { Calculator, Crumb, useTitle, ZoneText } from "../ui.tsx";
+import { NextStop } from "../components/Story.tsx";
 import { ProductTabs } from "./Hubs.tsx";
 import { Gallery, VideoSlot } from "../visuals.tsx";
 import { NotFoundPage } from "./NotFound.tsx";
@@ -106,18 +107,17 @@ export function ProductPage() {
               Заказать
             </Link>
           )}
-          <div className="btn-row">
-            {product.palette.length > 0 ? (
-              <Link className="btn btn-ghost" to={`/colors?material=${product.slug}`}>
-                Заказать колеровку
-              </Link>
-            ) : null}
-            {product.effectSlug ? (
-              <Link className="btn btn-ghost" to={`/samples?effect=${product.effectSlug}`}>
-                Заказать образец
-              </Link>
-            ) : null}
-          </div>
+          {product.effectSlug ? (
+            <p>
+              <Link to={`/samples?effect=${product.effectSlug}`}>Образец этой фактуры</Link>
+              {product.palette.length > 0 ? (
+                <>
+                  {" · "}
+                  <Link to={`/colors?material=${product.slug}`}>колеровка</Link>
+                </>
+              ) : null}
+            </p>
+          ) : null}
           {note ? (
             <p className="hint">
               {note}. <Link to="/cart">Перейти в корзину</Link>
@@ -254,6 +254,7 @@ export function ProductPage() {
           </ul>
         </section>
       ) : null}
+      <NextStop to="/textures">К другим фактурам</NextStop>
     </div>
   );
 }

@@ -3,7 +3,8 @@ import { useSearchParams } from "react-router-dom";
 import { categories, products, zones } from "../data.ts";
 import type { CategoryId, ZoneId } from "../types.ts";
 import { PageBanner } from "../banner.tsx";
-import { gallerySrc, media } from "../media.ts";
+import { media } from "../media.ts";
+import { NextStop } from "../components/Story.tsx";
 import { Crumb, ProductCard, useTitle } from "../ui.tsx";
 
 export function CatalogPage() {
@@ -34,7 +35,7 @@ export function CatalogPage() {
 
   return (
     <>
-    <PageBanner title="Каталог" image={gallerySrc("interior")} badge={media.catalog.badge} />
+    <PageBanner title="Каталог" image={media.catalog.banner} badge={media.catalog.badge} />
     <div className="wrap section">
       <Crumb items={[{ label: category?.title ?? "Каталог" }]} />
       <div className="section-head">
@@ -84,11 +85,12 @@ export function CatalogPage() {
         <div>
           <p className="muted">{list.length} позиций · артикулы DEMO</p>
           {list.length === 0 ? <p>По этому фильтру материалов нет.</p> : null}
-          <div className="grid-3">
+          <div className="catalog-flow">
             {list.map((product) => (
               <ProductCard key={product.slug} product={product} />
             ))}
           </div>
+          <NextStop to="/textures">Дальше — фактуры</NextStop>
         </div>
       </div>
     </div>

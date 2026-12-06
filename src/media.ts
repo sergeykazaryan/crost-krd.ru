@@ -87,12 +87,49 @@ const productGallery: Record<string, string> = {
   "kvarcevyy-grunt": "stone",
 };
 
+/** Имя файла и реальная ширина в пикселях. Дескриптор srcset не врёт, если файл меньше имени. */
+const galleryFiles: Record<string, { file: number; px: number }[]> = {
+  close: [
+    { file: 640, px: 640 },
+    { file: 1280, px: 1280 },
+    { file: 1920, px: 1680 },
+  ],
+  interior: [
+    { file: 640, px: 640 },
+    { file: 1280, px: 1200 },
+  ],
+  marble: [
+    { file: 640, px: 640 },
+    { file: 1280, px: 1280 },
+    { file: 1920, px: 1680 },
+  ],
+  stone: [
+    { file: 640, px: 640 },
+    { file: 1280, px: 1280 },
+    { file: 1920, px: 1680 },
+  ],
+  blush: [{ file: 640, px: 300 }],
+  clay: [{ file: 640, px: 300 }],
+  linen: [{ file: 640, px: 300 }],
+  sand: [{ file: 640, px: 300 }],
+  cool: [{ file: 640, px: 300 }],
+  warm: [{ file: 640, px: 300 }],
+};
+
+export function galleryFrame(id: string): number {
+  const sizes = galleryFiles[id] ?? [{ file: 1280, px: 1280 }];
+  return Math.max(...sizes.map((item) => item.px));
+}
+
 export function gallerySrc(id: string, width = 1280): string {
-  return asset(`/images/gallery/${id}-${width}.webp`);
+  const sizes = galleryFiles[id];
+  const file = sizes ? (sizes.find((item) => item.file >= width) ?? sizes[sizes.length - 1]).file : width;
+  return asset(`/images/gallery/${id}-${file}.webp`);
 }
 
 export function gallerySet(id: string): string {
-  return [640, 1280, 1920].map((width) => `${gallerySrc(id, width)} ${width}w`).join(", ");
+  const sizes = galleryFiles[id] ?? [{ file: 1280, px: 1280 }];
+  return sizes.map((item) => `${asset(`/images/gallery/${id}-${item.file}.webp`)} ${item.px}w`).join(", ");
 }
 
 export function productImage(slug: string): string {

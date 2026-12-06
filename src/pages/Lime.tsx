@@ -46,14 +46,15 @@ function Actions({
 }: {
   links: { href: string; label: string; primary?: boolean }[];
 }) {
+  const main = links.find((item) => item.primary) ?? links[0];
+  if (!main) return null;
   return (
-    <div className="btn-row">
-      {links.map((item) => (
-        <Link key={item.href + item.label} className={item.primary ? "btn btn-primary" : "btn btn-ghost"} to={item.href}>
-          {item.label}
-        </Link>
-      ))}
-    </div>
+    <p className="next-stop">
+      <Link className="arrow-link" to={main.href}>
+        {main.label}
+        <span aria-hidden="true"> →</span>
+      </Link>
+    </p>
   );
 }
 
@@ -123,14 +124,14 @@ export function LimePage() {
       <p>
         Щелочность минерального слоя не заменяет антиплесневую обработку и не лечит сырость. Если основание мокрое, сначала сушат и защищают узел, потом выбирают декор.
       </p>
-      <h2>Дальше по роли</h2>
-      <div className="grid-4">
-        {limeLinks.slice(1).map(([href, label]) => (
-          <Link key={href} to={href} className="tile">
-            <h3>{label}</h3>
-          </Link>
+      <p>
+        {limeLinks.slice(1).map(([href, label], index) => (
+          <span key={href}>
+            {index > 0 ? " · " : ""}
+            <Link to={href}>{label}</Link>
+          </span>
         ))}
-      </div>
+      </p>
       <Actions
         links={[
           { href: "/catalog?type=lime", label: "Купить известковую штукатурку", primary: true },
