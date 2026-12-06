@@ -1,180 +1,156 @@
 import { Link } from "react-router-dom";
-import { categories, effects, productBySlug, products, projects, salons } from "../data.ts";
-import { limeLinks } from "./Lime.tsx";
-import { Calculator, EffectCard, ProductCard, useTitle } from "../ui.tsx";
-import { Interior } from "../visuals.tsx";
+import { brand } from "../brand.ts";
+import { productBySlug, projects } from "../data.ts";
+import { media, productImage } from "../media.ts";
+import { useTitle } from "../ui.tsx";
+
+const featured = [
+  ["akrilovyy-art-beton", "Декоративная штукатурка для имитации фактуры камня"],
+  ["akrilovyy-mikrotsement", "Декоративная штукатурка для имитации фактуры мрамора и микроцемента"],
+  ["izvestkovyy-travertin", "Декоративная штукатурка для имитации натурального камня травертин"],
+  ["kvarcevyy-grunt", "Грунт на известковой основе с мраморным песком"],
+] as const;
+
+const workPhotos: Record<string, string> = {
+  "zhk-fusion": media.works.fusion,
+  "zhk-golden": media.works.golden,
+  "zhk-klassika": media.works.classic,
+};
 
 export function HomePage() {
-  useTitle("Crost");
-  const shelf = products.filter((item) => item.category === "lime" && item.inStock).slice(0, 3);
-  const preview = salons.slice(0, 2);
+  useTitle("CROST | Декоративная штукатурка");
   return (
     <>
-      <section className="hero wrap">
-        <div className="hero-copy">
-          <p className="kicker">Известковые декоративные покрытия</p>
-          <h1>Штукатурка и краска, с которых стоит начинать: известь</h1>
-          <p className="lead">
-            Crost разбирает известковую стену по ролям и сразу даёт банку, образец и расчёт. Акрил в каталоге есть, но для
-            декоративной штукатурки и краски это не первая основа.
-          </p>
-          <div className="btn-row">
-            <Link className="btn btn-primary" to="/lime">
-              Известь
-            </Link>
-            <Link className="btn btn-ghost" to="/catalog?type=lime">
-              В каталог
-            </Link>
-          </div>
+      <section className="brand-hero">
+        <img className="hero-sky" src={media.home.skyline} alt="" />
+        <img className="hero-rhino" src={media.home.rhino} alt="" />
+        <img className="hero-waves" src={media.home.waves} alt="" />
+        <div className="wrap hero-copy">
+          <h1>
+            Декоративная штукатурка
+            <br />
+            в Краснодаре
+          </h1>
+          <p>{brand.tagline}</p>
+          <Link className="btn btn-red" to="/about">
+            Подробнее
+          </Link>
+        </div>
+      </section>
+
+      <section className="wrap section company-split">
+        <div>
+          <p className="kicker">[ Компания ]</p>
           <p>
-            <Link to="/samples?effect=travertine">Заказать образец известкового травертина</Link>
+            CROST® придерживается экологического направления и производит материалы, используя безопасные ингредиенты, в
+            том числе декоративную штукатурку из натуральной гашеной извести. Материалы являются нетоксичными,
+            негорючими, паропроницаемыми. Собственное производство позволяет выпускать любые партии продукции, вследствие
+            чего Crost® пользуется высоким спросом как у частных клиентов при отделке квартир, так и у крупных
+            застройщиков, на социальных объектах и для реставрации объектов культурного наследия.
           </p>
-          <p className="muted">Телефон в шапке демонстрационный. Заказы этой версии остаются в вашем браузере.</p>
+          <p>
+            CROST® — это успешная российская компания-производитель декоративных штукатурок и красок с 2011 года. За это
+            время компания сумела завоевать доверие покупателей и профессионалов.
+          </p>
+          <p>
+            <Link to="/about">[ Мероприятия и обучение от компании ]</Link>
+          </p>
         </div>
-        <div className="hero-visual">
-          <Interior texture="travertine" caption="Демонстрационная фактура стены" />
+        <img src={media.home.company} alt="Фактура декоративной штукатурки Crost" />
+      </section>
+
+      <section className="wrap section">
+        <h2 className="display">Мероприятия и обучение от компании</h2>
+        <div className="grid-2">
+          <article className="feature-card">
+            <img src={media.home.school} alt="Школа мастеров Crost" />
+            <div>
+              <h3>Школа мастеров</h3>
+              <p>Полноценные курсы для повышения квалификации или освоения новой профессии.</p>
+              <Link to="/school">Подробнее</Link>
+            </div>
+          </article>
+          <article className="feature-card">
+            <img src={media.works.golden} alt="" />
+            <div>
+              <h3>Мастер-классы</h3>
+              <p>Расписание ближайших мастер-классов и запись на них.</p>
+              <Link to="/school/schedule">Расписание</Link>
+            </div>
+          </article>
         </div>
       </section>
 
       <section className="wrap section">
-        <div className="section-head">
-          <div>
-            <p className="kicker">Консультация</p>
-            <h2>Известь</h2>
-            <p>
-              Отдельный раздел, не статья и не фильтр каталога. Заказчик, мастер, прораб, дизайнер и проектировщик
-              получают свой разбор и следующий шаг: купить, взять образец или скачать карту-заглушку.
-            </p>
-          </div>
-          <Link to="/lime">Весь раздел</Link>
-        </div>
-        <div className="grid-4">
-          {limeLinks.map(([href, label]) => (
-            <Link key={href} to={href} className="tile">
-              <h3>{label}</h3>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="wrap section">
-        <div className="section-head">
-          <h2>Ассортимент</h2>
-          <Link to="/catalog">Весь каталог</Link>
-        </div>
-        <div className="grid-4">
-          {categories.map((category) => (
-            <Link key={category.id} to={`/catalog?type=${category.id}`} className="tile">
-              <h3>{category.title}</h3>
-              <p>{category.text}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="wrap section">
-        <div className="section-head">
-          <h2>Эффекты</h2>
-          <Link to="/effects">Все эффекты</Link>
-        </div>
-        <div className="grid-4">
-          {effects.map((effect) => (
-            <EffectCard key={effect.slug} effect={effect} />
-          ))}
-        </div>
-      </section>
-
-      <section className="wrap section">
-        <div className="grid-2 entry-row">
-          <Link to="/designers" className="entry">
-            <p className="kicker">Для проектов</p>
-            <h2>Дизайнерам</h2>
-            <p>Фактуры, карточки материалов, образцы, выезд и контакт по объекту.</p>
-          </Link>
-          <Link to="/trends" className="entry">
-            <p className="kicker">Сезон</p>
-            <h2>Тренды</h2>
-            <p>Шесть сочетаний цвета и фактуры со ссылками в каталог. Это не статья базы знаний.</p>
-          </Link>
-        </div>
-      </section>
-
-      <section className="wrap section">
-        <div className="section-head">
-          <h2>Известковые банки в наличии</h2>
-          <Link to="/catalog">Смотреть фасовки</Link>
-        </div>
-        <div className="grid-3">
-          {shelf.map((product) => (
-            <ProductCard key={product.slug} product={product} />
-          ))}
-        </div>
-      </section>
-
-      <section className="wrap section">
-        <div className="section-head">
-          <h2>Объекты</h2>
-          <Link to="/projects">Все работы</Link>
-        </div>
-        <div className="grid-4">
-          {projects.map((project) => {
-            const material = productBySlug(project.materialSlug);
-            if (!material) return null;
+        <p className="kicker">[ Продукция ]</p>
+        <h2 className="display">Ассортимент</h2>
+        <p className="lead">
+          Декоративные материалы на известковой основе. Использование натуральных материалов в дизайне штукатурки
+          является важной тенденцией: известь даёт экологичную стену и фактуру камня, мрамора или бетона.
+        </p>
+        <div className="grid-4 product-shelf">
+          {featured.map(([slug, line]) => {
+            const product = productBySlug(slug);
+            if (!product) return null;
             return (
-              <Link key={project.slug} to={`/projects/${project.slug}`} className="project-card">
-                <Interior texture={material.texture} caption={project.room} />
-                <h3>{project.title}</h3>
-                <p>
-                  {project.city} · {project.year}
-                </p>
-                <p className="muted">{material.name}</p>
+              <Link key={slug} to={`/catalog/${slug}`} className="shelf-card">
+                <img src={productImage(slug)} alt="" />
+                <h3>{product.name}</h3>
+                <p>{line}</p>
               </Link>
             );
           })}
         </div>
+        <p>
+          <Link className="btn btn-primary" to="/catalog">
+            Перейти в каталог
+          </Link>
+        </p>
       </section>
 
-      <section className="wrap section split">
-        <div>
-          <h2>Школа мастеров</h2>
-          <p>
-            Программа объясняет систему «грунт — декор — защита». Даты набора Crost не передал, поэтому ближайшего
-            мастер-класса в расписании нет.
-          </p>
-          <div className="btn-row">
-            <Link className="btn btn-primary" to="/school/schedule">
-              Сообщить о наборе
+      <section className="wrap section">
+        <p className="kicker">[ Проекты ]</p>
+        <h2 className="display">Наши работы</h2>
+        <p>Мы гордимся реализованными проектами и сотрудничеством с лучшими компаниями России. Примеры работ:</p>
+        <div className="grid-3">
+          {projects.map((project) => (
+            <Link key={project.slug} to={`/projects/${project.slug}`} className="work-card">
+              <img src={workPhotos[project.slug] ?? media.works.classic} alt="" />
+              <p className="kicker">[ Жилой комплекс ]</p>
+              <h3>{project.title}</h3>
+              <p>{project.year}</p>
             </Link>
-            <Link className="btn btn-ghost" to="/school">
-              О программе
-            </Link>
+          ))}
+        </div>
+        <p>
+          <Link to="/projects">Больше проектов</Link>
+        </p>
+      </section>
+
+      <section className="partner-band">
+        <div className="wrap">
+          <h2>
+            Мы ищем партнеров
+            <br />
+            в регионах России
+          </h2>
+          <Link className="btn btn-red" to="/dealers">
+            Узнай условия сотрудничества
+          </Link>
+        </div>
+      </section>
+
+      <section className="wrap section">
+        <p className="kicker">[ Качество ]</p>
+        <h2 className="display">Сертификаты</h2>
+        <div className="cert-row">
+          <img src={media.certificates.registration} alt="Свидетельство о государственной регистрации продукции" />
+          <div>
+            <p>Свидетельство о государственной регистрации продукции. Срок действия не ограничен.</p>
+            <p>Штукатурки: SENATOR, SENATOR FINE, TRAVERTIN, VENEZIANA LIME, MARMO.</p>
+            <p>Также в линейке: PRIMER LIME, OREOL LIME, ETERNA, VENEZIANA, PLASTER, RELIEF, PLASTER FINE, RELIEF FINE.</p>
+            <Link to="/certificates">Сертификаты качества</Link>
           </div>
-        </div>
-        <div className="panel">
-          <p className="kicker">Ближайший мастер-класс</p>
-          <h3>Дата не назначена</h3>
-          <p className="muted">Запись откроется, когда появится расписание. Сейчас форма только просит сообщить о наборе.</p>
-        </div>
-      </section>
-
-      <section className="wrap section split">
-        <div>
-          <h2>Калькулятор</h2>
-          <p>Площадь переводится в килограммы, число упаковок и сумму. Расход берётся из демонстрационной карточки.</p>
-          <Calculator compact />
-        </div>
-        <div>
-          <h2>Где купить</h2>
-          <ul className="salon-list">
-            {preview.map((salon) => (
-              <li key={salon.id}>
-                <strong>{salon.city}</strong>
-                <p>{salon.name}</p>
-                <p className="muted">{salon.address}</p>
-              </li>
-            ))}
-          </ul>
-          <Link to="/where">Полный список точек</Link>
         </div>
       </section>
     </>

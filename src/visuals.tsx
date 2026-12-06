@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { media, productImage } from "./media.ts";
 import type { Product, TextureId } from "./types.ts";
 
 export function Texture({
@@ -10,13 +11,7 @@ export function Texture({
   label: string;
   className?: string;
 }) {
-  return (
-    <div
-      className={`texture texture-${id} ${className}`.trim()}
-      role="img"
-      aria-label={`${label}. Демонстрационная фактура, не фото Crost`}
-    />
-  );
+  return <img className={`texture-photo ${className}`.trim()} src={media.textures[id]} alt={label} />;
 }
 
 export function CanArt({ texture, title, side = false }: { texture: TextureId; title: string; side?: boolean }) {
@@ -53,11 +48,12 @@ const frames = [
 
 export function Gallery({ product }: { product: Product }) {
   const [frame, setFrame] = useState<(typeof frames)[number]["id"]>("can");
+  const photo = productImage(product.slug);
   return (
     <div className="gallery">
       <div className="gallery-stage">
-        {frame === "can" ? <CanArt texture={product.texture} title={product.name} /> : null}
-        {frame === "side" ? <CanArt texture={product.texture} title={product.name} side /> : null}
+        {frame === "can" ? <img className="texture-photo gallery-fill" src={photo} alt={product.name} /> : null}
+        {frame === "side" ? <img className="texture-photo gallery-fill" src={photo} alt="" /> : null}
         {frame === "macro" ? <Texture id={product.texture} label={product.name} className="gallery-fill" /> : null}
         {frame === "room" ? <Interior texture={product.texture} caption={product.effectLine} /> : null}
       </div>

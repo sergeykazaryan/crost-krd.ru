@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "./cart.tsx";
 import { categories, productBySlug, products, salons, zoneById } from "./data.ts";
+import { productImage } from "./media.ts";
 import {
   findPack,
   fromPricePerSqm,
@@ -15,7 +16,7 @@ import {
 } from "./logic.ts";
 import { rememberCalc } from "./storage.ts";
 import type { Effect, Product } from "./types.ts";
-import { CanArt, Texture } from "./visuals.tsx";
+import { Texture } from "./visuals.tsx";
 
 export type CustomerState = {
   person: string;
@@ -38,7 +39,7 @@ export function emptyCustomer(): CustomerState {
     city: "",
     comment: "",
     delivery: "pickup",
-    salonId: "spb",
+    salonId: "suzdalskiy",
     company: "",
     requisites: "",
     payment: "on-receipt",
@@ -129,7 +130,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article className="product-card">
       <Link to={`/catalog/${product.slug}`} className="product-visual">
-        <CanArt texture={product.texture} title={product.name} />
+        <img src={productImage(product.slug)} alt="" />
       </Link>
       <div className="product-copy">
         <p className="kicker">{category?.menu}</p>

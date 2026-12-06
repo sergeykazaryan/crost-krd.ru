@@ -1,7 +1,13 @@
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// https://vite.dev/config/
-export default defineConfig({
-  plugins: [react()],
+// Локально и на своём сервере base остаётся "/".
+// Сборка для GitHub Pages задаёт VITE_BASE=/crost-krd.ru/
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, '.', 'VITE_')
+  const base = env.VITE_BASE?.trim() || '/'
+  return {
+    base: base.endsWith('/') ? base : `${base}/`,
+    plugins: [react()],
+  }
 })

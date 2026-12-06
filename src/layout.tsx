@@ -1,31 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { brand, contacts } from "./brand.ts";
 import { useCart } from "./cart.tsx";
 import { categories } from "./data.ts";
-import { limeLinks } from "./pages/Lime.tsx";
+import { media } from "./media.ts";
 
-const moreLinks = [
-  ...limeLinks.map(([href, label]) => [label, href] as const),
-  ["Каталог", "/catalog"],
-  ["Эффекты", "/effects"],
-  ["Тренды", "/trends"],
-  ["Дизайнерам", "/designers"],
-  ["Образцы", "/samples"],
-  ["Система покрытия", "/system"],
-  ["Колеровка", "/colors"],
-  ["Калькулятор", "/calculator"],
-  ["База знаний", "/knowledge"],
-  ["Видео нанесения", "/knowledge/video"],
-  ["Школа", "/school"],
-  ["Расписание", "/school/schedule"],
-  ["Работы", "/projects"],
-  ["Сертификаты", "/certificates"],
-  ["О компании", "/about"],
-  ["Дилерам", "/dealers"],
-  ["Декораторам", "/decorators"],
-  ["Где купить", "/where"],
-  ["Контакты", "/contacts"],
-  ["Карта сайта", "/map"],
+const knowledgeLinks = [
+  ["/knowledge", "База знаний"],
+  ["/school", "Школа мастеров"],
+  ["/school/schedule", "Мастер-классы"],
+  ["/knowledge/video", "Видео по нанесению"],
 ] as const;
 
 export function Layout() {
@@ -33,12 +17,12 @@ export function Layout() {
   const location = useLocation();
   const [menu, setMenu] = useState(false);
   const [assort, setAssort] = useState(false);
-  const [limeMenu, setLimeMenu] = useState(false);
+  const [knowledge, setKnowledge] = useState(false);
 
   useEffect(() => {
     setMenu(false);
     setAssort(false);
-    setLimeMenu(false);
+    setKnowledge(false);
   }, [location.pathname, location.search]);
 
   useEffect(() => {
@@ -46,15 +30,15 @@ export function Layout() {
       if (event.key === "Escape") {
         setMenu(false);
         setAssort(false);
-        setLimeMenu(false);
+        setKnowledge(false);
       }
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const catalogOn = location.pathname.startsWith("/catalog");
-  const limeOn = location.pathname === "/lime" || location.pathname.startsWith("/lime/");
+  const catalogOn = location.pathname.startsWith("/catalog") || location.pathname.startsWith("/textures");
+  const knowledgeOn = ["/knowledge", "/school"].some((path) => location.pathname === path || location.pathname.startsWith(`${path}/`));
 
   return (
     <div className="page">
@@ -62,101 +46,117 @@ export function Layout() {
         К содержанию
       </a>
       <header className="site-header">
-        <div className="wrap header-inner">
+        <div className="wrap topbar">
           <Link to="/" className="brand">
-            <span className="mark texture texture-travertine" aria-hidden="true" />
-            Crost
+            <img src={media.brand.logo} alt="CROST" />
           </Link>
-          <nav className="desktop-nav" aria-label="Основное">
-            <div className={`dropdown ${limeMenu ? "open" : ""}`}>
-              <button
-                type="button"
-                className={limeOn ? "nav-link active" : "nav-link"}
-                aria-expanded={limeMenu}
-                onClick={() => {
-                  setLimeMenu((value) => !value);
-                  setAssort(false);
-                }}
-              >
-                Известь
-              </button>
-              {limeMenu ? (
-                <div className="dropdown-panel" role="menu">
-                  {limeLinks.map(([href, label]) => (
-                    <Link key={href} to={href}>
-                      {label}
-                    </Link>
-                  ))}
-                </div>
-              ) : null}
-            </div>
-            <div className={`dropdown ${assort ? "open" : ""}`}>
-              <button
-                type="button"
-                className={catalogOn ? "nav-link active" : "nav-link"}
-                aria-expanded={assort}
-                onClick={() => {
-                  setAssort((value) => !value);
-                  setLimeMenu(false);
-                }}
-              >
-                Ассортимент
-              </button>
-              {assort ? (
-                <div className="dropdown-panel" role="menu">
-                  <Link to="/catalog">Весь каталог</Link>
-                  {categories.map((category) => (
-                    <Link key={category.id} to={`/catalog?type=${category.id}`}>
-                      {category.menu}
-                    </Link>
-                  ))}
-                </div>
-              ) : null}
-            </div>
-            <NavLink to="/effects" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
-              Эффекты
-            </NavLink>
-            <NavLink to="/trends" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
-              Тренды
-            </NavLink>
-            <NavLink to="/designers" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
-              Дизайнерам
-            </NavLink>
-            <NavLink to="/knowledge" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
-              База знаний
-            </NavLink>
-            <NavLink to="/school" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
-              Школа
-            </NavLink>
-            <NavLink to="/where" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
-              Где купить
-            </NavLink>
-          </nav>
-          <div className="header-tools">
-            <p className="header-phone">
-              <span>+7 812 000-00-00</span>
-              <small>демонстрационный</small>
-            </p>
-            <Link to="/cart" className="cart-link" aria-label={count ? `Корзина, ${count}` : "Корзина"}>
-              Корзина
-              {count > 0 ? <b>{count}</b> : null}
-            </Link>
-            <button type="button" className="menu-button" aria-expanded={menu} onClick={() => setMenu((value) => !value)}>
-              Меню
-            </button>
-          </div>
+          <p className="tagline">{brand.tagline}</p>
+          {contacts.phoneHref ? (
+            <a className="phone-pill" href={contacts.phoneHref}>
+              {contacts.phone}
+            </a>
+          ) : (
+            <span className="phone-pill">{contacts.phone}</span>
+          )}
+          <button type="button" className="menu-button" aria-expanded={menu} onClick={() => setMenu((value) => !value)}>
+            Меню
+          </button>
         </div>
+        <nav className="desktop-nav wrap" aria-label="Основное">
+          <NavLink to="/about" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
+            О компании
+          </NavLink>
+          <div className={`dropdown ${assort ? "open" : ""}`}>
+            <button
+              type="button"
+              className={catalogOn ? "nav-link active" : "nav-link"}
+              aria-expanded={assort}
+              onClick={() => {
+                setAssort((value) => !value);
+                setKnowledge(false);
+              }}
+            >
+              Ассортимент
+            </button>
+            {assort ? (
+              <div className="dropdown-panel" role="menu">
+                <Link to="/catalog">Весь каталог</Link>
+                {categories.map((category) => (
+                  <Link key={category.id} to={`/catalog?type=${category.id}`}>
+                    {category.menu}
+                  </Link>
+                ))}
+                <Link to="/textures">Каталог фактур</Link>
+              </div>
+            ) : null}
+          </div>
+          <NavLink to="/projects" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
+            Наши работы
+          </NavLink>
+          <NavLink to="/certificates" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
+            Сертификаты качества
+          </NavLink>
+          <div className={`dropdown ${knowledge ? "open" : ""}`}>
+            <button
+              type="button"
+              className={knowledgeOn ? "nav-link active" : "nav-link"}
+              aria-expanded={knowledge}
+              onClick={() => {
+                setKnowledge((value) => !value);
+                setAssort(false);
+              }}
+            >
+              База знаний
+            </button>
+            {knowledge ? (
+              <div className="dropdown-panel" role="menu">
+                {knowledgeLinks.map(([href, label]) => (
+                  <Link key={href} to={href}>
+                    {label}
+                  </Link>
+                ))}
+              </div>
+            ) : null}
+          </div>
+          <NavLink to="/news" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
+            Новости/Отзывы
+          </NavLink>
+          <NavLink to="/dealers" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
+            Стать дилером
+          </NavLink>
+          <NavLink to="/contacts" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
+            Где купить
+          </NavLink>
+          <NavLink to="/textures" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
+            Каталог фактур
+          </NavLink>
+          <Link to="/cart" className="nav-link cart-link" aria-label={count ? `Корзина, ${count}` : "Корзина"}>
+            Корзина
+            {count > 0 ? <b>{count}</b> : null}
+          </Link>
+        </nav>
         {menu ? (
           <div className="mobile-panel wrap">
-            <p className="header-phone">
-              <span>+7 812 000-00-00</span>
-              <small>демонстрационный</small>
-            </p>
-            {moreLinks.map(([label, href]) => (
+            <Link to="/about">О компании</Link>
+            <Link to="/catalog">Ассортимент</Link>
+            {categories.map((category) => (
+              <Link key={category.id} to={`/catalog?type=${category.id}`}>
+                {category.menu}
+              </Link>
+            ))}
+            <Link to="/textures">Каталог фактур</Link>
+            <Link to="/projects">Наши работы</Link>
+            <Link to="/certificates">Сертификаты качества</Link>
+            {knowledgeLinks.map(([href, label]) => (
               <Link key={href} to={href}>
                 {label}
               </Link>
             ))}
+            <Link to="/news">Новости/Отзывы</Link>
+            <Link to="/dealers">Стать дилером</Link>
+            <Link to="/contacts">Где купить</Link>
+            <Link to="/calculator">Калькулятор</Link>
+            <Link to="/cart">Корзина{count > 0 ? ` (${count})` : ""}</Link>
           </div>
         ) : null}
       </header>
@@ -166,51 +166,62 @@ export function Layout() {
       <footer className="site-footer">
         <div className="wrap footer-grid">
           <div>
-            <p className="brand footer-brand">
-              <span className="mark texture texture-travertine" aria-hidden="true" />
-              Crost
+            <Link to="/" className="footer-logo">
+              <img src={media.brand.logo} alt="CROST" />
+            </Link>
+            <p>{contacts.company}</p>
+            <p>
+              {contacts.inn}
+              <br />
+              {contacts.ogrn}
             </p>
-            <p>Готовые декоративные покрытия: известковые и акриловые составы, краски, грунты и защита.</p>
-            <p className="muted">
-              Цены, расходы, цвета, салоны, документы, объекты и расписание на этом сайте демонстрационные. Фото и видео
-              Crost не подключены. Заказ сохраняется в браузере и никуда не отправляется.
+            <p>
+              <a href={contacts.phoneHref ?? undefined}>{contacts.phone}</a>
+              <br />
+              {contacts.hours}
+              <br />
+              {contacts.email}
+              <br />
+              <a href={contacts.messengers.telegram.href} rel="noreferrer">
+                {contacts.messengers.telegram.label}: {contacts.messengers.telegram.value}
+              </a>
+              <br />
+              {contacts.messengers.max.label}: {contacts.messengers.max.value}
             </p>
           </div>
           <div>
             <h2>Каталог</h2>
-            <Link to="/lime">Известь</Link>
-            <Link to="/catalog">Весь ассортимент</Link>
-            <Link to="/effects">Эффекты</Link>
-            <Link to="/trends">Тренды</Link>
-            <Link to="/designers">Дизайнерам</Link>
-            <Link to="/samples">Образцы</Link>
-            <Link to="/system">Система покрытия</Link>
-            <Link to="/colors">Колеровка</Link>
-            <Link to="/calculator">Калькулятор</Link>
+            <Link to="/catalog">Весь каталог</Link>
+            {categories.map((category) => (
+              <Link key={category.id} to={`/catalog?type=${category.id}`}>
+                {category.title}
+              </Link>
+            ))}
+            <Link to="/textures">Каталог фактур</Link>
           </div>
           <div>
-            <h2>Мастерам</h2>
+            <h2>Полезное</h2>
             <Link to="/knowledge">База знаний</Link>
-            <Link to="/knowledge/video">Видео нанесения</Link>
-            <Link to="/school">Школа</Link>
-            <Link to="/school/schedule">Расписание</Link>
-            <Link to="/decorators">Декораторам</Link>
-            <Link to="/dealers">Дилерам</Link>
+            <Link to="/school">Школа мастеров</Link>
+            <Link to="/certificates">Сертификаты</Link>
+            <Link to="/calculator">Калькулятор</Link>
+            <Link to="/samples">Образцы</Link>
+            <Link to="/effects">Эффекты</Link>
+            <Link to="/lime">Известь</Link>
           </div>
           <div>
-            <h2>Компания</h2>
+            <h2>Контакты</h2>
+            <Link to="/contacts">Связаться</Link>
+            <Link to="/where">Дистрибьюторы</Link>
+            <Link to="/dealers">Стать дилером</Link>
             <Link to="/about">О компании</Link>
-            <Link to="/projects">Работы</Link>
-            <Link to="/certificates">Сертификаты</Link>
-            <Link to="/where">Где купить</Link>
-            <Link to="/contacts">Контакты</Link>
-            <Link to="/privacy">Политика</Link>
+            <Link to="/privacy">Политика конфиденциальности</Link>
             <Link to="/map">Карта сайта</Link>
           </div>
         </div>
         <div className="wrap footer-bottom">
-          <p>+7 812 000-00-00 · номер демонстрационный</p>
-          <p>Почта на домене Crost не передана</p>
+          <p>© {new Date().getFullYear()} CROST®</p>
+          <p>Заказ этой версии сохраняется в браузере и никуда не отправляется. Цены с артикулом DEMO — не прайс завода.</p>
         </div>
       </footer>
     </div>

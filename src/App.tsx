@@ -45,11 +45,17 @@ import {
 import { CatalogPage } from "./pages/Catalog.tsx";
 import { NotFoundPage } from "./pages/NotFound.tsx";
 import { ProductPage } from "./pages/Product.tsx";
+import { TexturesPage } from "./pages/Textures.tsx";
 import { TrendsPage } from "./pages/Trends.tsx";
+
+function routerBasename(): string | undefined {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+  return base === "" ? undefined : base;
+}
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={routerBasename()}>
       <CartProvider>
         <Routes>
           <Route element={<Layout />}>
@@ -64,6 +70,7 @@ export default function App() {
             <Route path="lime/choose" element={<LimeChoosePage />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="catalog" element={<CatalogPage />} />
+            <Route path="textures" element={<TexturesPage />} />
             <Route path="catalog/:slug" element={<ProductPage />} />
             <Route path="effects" element={<EffectsPage />} />
             <Route path="effects/:slug" element={<EffectPage />} />

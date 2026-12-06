@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:pages": "VITE_BASE=/crost-krd.ru/ npm run build && node scripts/pages-404.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

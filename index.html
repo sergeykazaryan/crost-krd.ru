@@ -3,12 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Crost — декоративные покрытия</title>
+    <title>CROST | Декоративная штукатурка</title>
     <meta
       name="description"
       content="Демонстрационная витрина Crost: каталог, эффекты, тренды, заказ образцов и покупка упаковок."
     />
-    <link rel="icon" href="/favicon.svg" />
+    <link rel="icon" href="%BASE_URL%favicon.ico" />
+    <script>
+      (function () {
+        var redirect = sessionStorage.getItem("gh-pages-redirect");
+        if (!redirect) return;
+        sessionStorage.removeItem("gh-pages-redirect");
+        if (redirect !== location.href) history.replaceState(null, "", redirect);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
