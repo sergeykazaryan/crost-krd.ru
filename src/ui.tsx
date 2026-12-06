@@ -130,7 +130,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article className="product-card">
       <Link to={`/catalog/${product.slug}`} className="product-visual">
-        <img src={productImage(product.slug)} alt="" />
+        <img src={productImage(product.slug)} alt="" loading="lazy" decoding="async" />
       </Link>
       <div className="product-copy">
         <p className="kicker">{category?.menu}</p>

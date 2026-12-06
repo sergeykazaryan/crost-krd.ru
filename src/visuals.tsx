@@ -11,7 +11,7 @@ export function Texture({
   label: string;
   className?: string;
 }) {
-  return <img className={`texture-photo ${className}`.trim()} src={media.textures[id]} alt={label} />;
+  return <img className={`texture-photo ${className}`.trim()} src={media.textures[id]} alt={label} loading="lazy" decoding="async" />;
 }
 
 export function CanArt({ texture, title, side = false }: { texture: TextureId; title: string; side?: boolean }) {
@@ -52,8 +52,8 @@ export function Gallery({ product }: { product: Product }) {
   return (
     <div className="gallery">
       <div className="gallery-stage">
-        {frame === "can" ? <img className="texture-photo gallery-fill" src={photo} alt={product.name} /> : null}
-        {frame === "side" ? <img className="texture-photo gallery-fill" src={photo} alt="" /> : null}
+        {frame === "can" ? <img className="texture-photo gallery-fill" src={photo} alt={product.name} loading="lazy" decoding="async" /> : null}
+        {frame === "side" ? <img className="texture-photo gallery-fill" src={photo} alt="" loading="lazy" decoding="async" /> : null}
         {frame === "macro" ? <Texture id={product.texture} label={product.name} className="gallery-fill" /> : null}
         {frame === "room" ? <Interior texture={product.texture} caption={product.effectLine} /> : null}
       </div>

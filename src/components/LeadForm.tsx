@@ -3,11 +3,13 @@ import { useLocation } from "react-router-dom";
 import { readUtm, submitLead, type LeadRole, type LeadType } from "../leads.ts";
 
 const roles: { id: LeadRole; label: string }[] = [
-  { id: "client", label: "Клиент" },
+  { id: "client", label: "Частный покупатель" },
   { id: "master", label: "Мастер" },
   { id: "designer", label: "Дизайнер" },
   { id: "architect", label: "Архитектор" },
   { id: "foreman", label: "Прораб" },
+  { id: "contractor", label: "Подрядная организация" },
+  { id: "builder", label: "Строительная компания" },
   { id: "other", label: "Другое" },
 ];
 

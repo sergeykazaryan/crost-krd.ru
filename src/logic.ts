@@ -150,7 +150,7 @@ export function orderTypeTitle(type: string): string {
     case "masterclass":
       return "Мастер-класс";
     case "dealer":
-      return "Заявка дилера";
+      return "Заявка партнёра";
     case "contact":
       return "Обращение";
     case "visit":
