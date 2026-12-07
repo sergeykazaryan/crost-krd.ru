@@ -35,6 +35,11 @@ import { HomePage } from "./pages/Home.tsx";
 import { ConceptA } from "./pages/concepts/ConceptA.tsx";
 import { ConceptB } from "./pages/concepts/ConceptB.tsx";
 import { ConceptC } from "./pages/concepts/ConceptC.tsx";
+import { V1Effect, V1Home, V1Object } from "./pages/variants/V1.tsx";
+import { V2Home, V2Idea, V2Request, V2Room } from "./pages/variants/V2.tsx";
+import { V3Home, V3Visit } from "./pages/variants/V3.tsx";
+import { V4Box, V4Home, V4Order } from "./pages/variants/V4.tsx";
+import { V5Article, V5Course, V5Home } from "./pages/variants/V5.tsx";
 import {
   LimeChoosePage,
   LimeClientPage,
@@ -84,6 +89,29 @@ export default function App() {
             <Route path="concept-a" element={<ConceptA />} />
             <Route path="concept-b" element={<ConceptB />} />
             <Route path="concept-c" element={<ConceptC />} />
+            <Route path="v1" element={<V1Home />} />
+            <Route path="v1/effect/veneziana" element={<V1Effect />} />
+            <Route path="v1/effect/marmo" element={<V1Effect />} />
+            <Route path="v1/effect/travertin" element={<V1Effect />} />
+            <Route path="v1/effect/senator" element={<V1Effect />} />
+            <Route path="v1/effect/relief" element={<V1Effect />} />
+            <Route path="v1/object" element={<V1Object />} />
+            <Route path="v2" element={<V2Home />} />
+            <Route path="v2/room/living" element={<V2Room />} />
+            <Route path="v2/room/bedroom" element={<V2Room />} />
+            <Route path="v2/room/kitchen" element={<V2Room />} />
+            <Route path="v2/idea/krd-012" element={<V2Idea />} />
+            <Route path="v2/idea/krd-018" element={<V2Idea />} />
+            <Route path="v2/idea/krd-021" element={<V2Idea />} />
+            <Route path="v2/request" element={<V2Request />} />
+            <Route path="v3" element={<V3Home />} />
+            <Route path="v3/visit" element={<V3Visit />} />
+            <Route path="v4" element={<V4Home />} />
+            <Route path="v4/box" element={<V4Box />} />
+            <Route path="v4/order" element={<V4Order />} />
+            <Route path="v5" element={<V5Home />} />
+            <Route path="v5/system/travertin" element={<V5Article />} />
+            <Route path="v5/course" element={<V5Course />} />
             <Route path="lime" element={<Navigate to="/knowledge/lime" replace />} />
             <Route path="lime/*" element={<LegacyRedirect from="/lime" to="/knowledge/lime" />} />
             <Route path="about" element={<AboutPage />} />
