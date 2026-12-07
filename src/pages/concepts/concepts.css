@@ -1,0 +1,83 @@
+.concept-plate { margin: 0; }
+.concept-plate img { width: min(100%, var(--mw)); height: auto; display: block; }
+.concept-index { list-style: none; margin: 0; padding: 0; }
+.concept-index li { display: flex; justify-content: space-between; gap: 1.5rem; align-items: baseline; padding: 0.85rem 0; border-bottom: 1px solid currentColor; }
+.concept-index a { color: inherit; text-decoration: none; }
+.concept-index a:hover { color: var(--gold); }
+.concept-index span { color: var(--muted); font-size: 0.92rem; }
+.concept-next { margin-top: 1.2rem; }
+.concept-next a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--gold); }
+.concept-next a:hover { color: var(--gold); }
+
+/* A — gallery */
+.ca { background: #100e0c; color: #f5f0e8; }
+.ca h1, .ca h2 { color: #f5f0e8; font-weight: 500; }
+.ca .kicker { color: var(--gold); }
+.ca-hero { background: #100e0c; }
+.ca-hero img { width: 100%; height: min(46vh, 480px); object-fit: cover; object-position: center 40%; display: block; }
+.ca-lead, .ca-label, .ca-note, .concept-end { width: min(760px, calc(100% - 12vw)); margin: 0 auto; padding: 4.5rem 0 3.5rem; }
+.ca-lead { padding-top: 2.4rem; padding-bottom: 2rem; }
+.ca-lead h1 { font-size: clamp(3.4rem, 7vw, 6.4rem); line-height: 0.92; margin-bottom: 1rem; }
+.ca-label { padding-top: 1.1rem; padding-bottom: 4.2rem; border-top: 1px solid var(--gold); }
+.ca-label p { max-width: 36rem; }
+.ca-num { display: block; font-family: Manrope, sans-serif; letter-spacing: 0.18em; font-size: 0.72rem; color: var(--gold); margin-bottom: 0.4rem; }
+.ca-note { border-top: 1px solid rgba(184, 151, 90, 0.45); }
+.ca .concept-index { border-color: rgba(245, 240, 232, 0.28); }
+.ca .concept-index span { color: #cfc6ba; }
+.ca-fields { display: grid; }
+.ca-fields div { min-height: 22vh; display: flex; align-items: flex-end; padding: 1.2rem 6vw; }
+.ca-fields b { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 500; }
+.ca-f1 { background: #e8e0d5; color: #2e2a26; }
+.ca-f2 { background: #b85c38; color: #f5f0e8; }
+.ca-f3 { background: #7a7f5e; color: #f5f0e8; }
+.ca .concept-end { padding-bottom: 5rem; }
+
+/* B — architectural light */
+.cb { background: #f5f0e8; color: #2e2a26; }
+.cb h1, .cb h2 { font-family: Literata, "Iowan Old Style", Georgia, serif; font-weight: 400; letter-spacing: -0.03em; color: #2e2a26; }
+.cb-open { display: grid; grid-template-columns: 1.35fr 0.75fr; gap: 3rem; align-items: end; width: min(1180px, calc(100% - 10vw)); margin: 0 auto; padding: 12vh 0 6vh; min-height: 68vh; }
+.cb-open h1 { font-size: clamp(3.2rem, 6vw, 5.8rem); line-height: 0.96; max-width: 11ch; }
+.cb-aside { font-size: 1.05rem; max-width: 22rem; margin: 0; }
+.cb-shift { margin: 0 0 0 14vw; }
+.cb-shift img { width: min(86vw, 1200px); height: auto; display: block; }
+.cb-col { width: min(820px, calc(100% - 12vw)); margin: 0 auto; padding: 5.5rem 0; }
+.cb-split { width: min(1180px, calc(100% - 10vw)); margin: 0 auto 4rem; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 3rem; align-items: end; }
+.cb-split img { width: min(100%, 1208px); height: auto; display: block; }
+.cb .concept-index a { font-family: Literata, Georgia, serif; font-size: clamp(1.6rem, 3vw, 2.3rem); }
+.cb .concept-end { width: min(820px, calc(100% - 12vw)); margin: 0 auto; padding-bottom: 5rem; }
+
+/* C — material story */
+.cc { background: #f5f0e8; color: #2e2a26; }
+.cc h1, .cc h2 { font-family: Unbounded, Manrope, sans-serif; font-weight: 500; letter-spacing: -0.04em; color: inherit; }
+.cc-open { width: min(900px, calc(100% - 12vw)); margin: 0 auto; padding: 10vh 0 6rem; }
+.cc-open h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 1.05; }
+.cc-num { font-family: Unbounded, Manrope, sans-serif; font-size: clamp(4.2rem, 12vw, 8rem); line-height: 0.8; color: var(--gold); margin: 0 0 0.6rem; }
+.cc-band { position: relative; min-height: 88vh; display: flex; align-items: flex-end; overflow: hidden; background: #1a1816; }
+.cc-ground { position: absolute; inset: 0; width: 100%; height: 110%; object-fit: cover; }
+.cc-sheet { position: relative; z-index: 1; width: min(38rem, calc(100% - 10vw)); margin: 8vh 6vw; background: #2e2a26; color: #f5f0e8; padding: 1.5rem 1.5rem 1.7rem; }
+.cc-sheet h2 { color: #f5f0e8; font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.cc-chapter { width: min(900px, calc(100% - 12vw)); margin: 0 auto; padding: 5rem 0; }
+.cc-lesson { width: min(1100px, calc(100% - 10vw)); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 960px) 1fr; gap: 2rem; align-items: end; padding: 2rem 0 4rem; }
+.cc-lesson img { width: min(100%, 960px); height: auto; display: block; }
+.cc .concept-end { width: min(900px, calc(100% - 12vw)); margin: 0 auto; padding-bottom: 5rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cc-ground { animation: cc-drift 26s ease-in-out alternate infinite; }
+}
+@keyframes cc-drift { from { transform: translateY(0); } to { transform: translateY(-4%); } }
+
+@media (max-width: 800px) {
+  .cb-open, .cb-split, .cc-lesson { grid-template-columns: 1fr; }
+  .cb-open { min-height: 0; padding-top: 3rem; }
+  .cb-shift { margin-left: 0; }
+  .cb-shift img { width: 100%; }
+  .ca-lead, .ca-label, .ca-note, .cb-col, .cc-open, .cc-chapter, .concept-end { width: min(100% - 2rem, 760px); }
+  .cc-sheet { margin: 2rem 1rem; }
+  .cc-band { min-height: 78vh; }
+  .concept-index { display: block; }
+  .concept-index li { display: grid; gap: 0.15rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-ground { animation: none; }
+}
