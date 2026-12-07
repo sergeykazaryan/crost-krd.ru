@@ -87,6 +87,44 @@ for (const path of declared) {
   add(path);
 }
 
+const studios = [
+  "cw",
+  "cw/finishes",
+  "cw/finishes/veneziana",
+  "cw/finishes/marmo",
+  "cw/finishes/travertin",
+  "cw/projects",
+  "cw/projects/dom-na-holme",
+  "cw/projects/zala-na-suzdalskoy",
+  "cw/journal",
+  "cw/journal/izvest",
+  "cw/tech",
+  "cw/for/private",
+  "cw/for/designers",
+  "cw/for/masters",
+  "cw/for/developers",
+  "cw/showroom",
+  "cw/contacts",
+  "mb",
+  "mb/finishes",
+  "mb/finishes/veneziana",
+  "mb/finishes/marmo",
+  "mb/finishes/travertin",
+  "mb/projects",
+  "mb/projects/dom-na-holme",
+  "mb/projects/zala-na-suzdalskoy",
+  "mb/journal",
+  "mb/journal/izvest",
+  "mb/tech",
+  "mb/for/private",
+  "mb/for/designers",
+  "mb/for/masters",
+  "mb/for/developers",
+  "mb/showroom",
+  "mb/contacts",
+];
+for (const route of studios) add(route);
+
 for (const route of routes) {
   const file = join(dist, route, "index.html");
   mkdirSync(dirname(file), { recursive: true });

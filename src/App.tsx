@@ -41,6 +41,34 @@ import { V3Home, V3Visit } from "./pages/variants/V3.tsx";
 import { V4Box, V4Home, V4Order } from "./pages/variants/V4.tsx";
 import { V5Article, V5Course, V5Home } from "./pages/variants/V5.tsx";
 import {
+  CwArticle,
+  CwContacts,
+  CwFinish,
+  CwFinishes,
+  CwFor,
+  CwHome,
+  CwJournal,
+  CwLayout,
+  CwProject,
+  CwProjects,
+  CwShowroom,
+  CwTech,
+} from "./pages/studios/cw.tsx";
+import {
+  MbArticle,
+  MbContacts,
+  MbFinish,
+  MbFinishes,
+  MbFor,
+  MbHome,
+  MbJournal,
+  MbLayout,
+  MbProject,
+  MbProjects,
+  MbShowroom,
+  MbTech,
+} from "./pages/studios/mb.tsx";
+import {
   LimeChoosePage,
   LimeClientPage,
   LimeComparePage,
@@ -84,6 +112,44 @@ export default function App() {
     <BrowserRouter basename={routerBasename()}>
       <CartProvider>
         <Routes>
+          <Route path="cw" element={<CwLayout />}>
+            <Route index element={<CwHome />} />
+            <Route path="finishes" element={<CwFinishes />} />
+            <Route path="finishes/veneziana" element={<CwFinish />} />
+            <Route path="finishes/marmo" element={<CwFinish />} />
+            <Route path="finishes/travertin" element={<CwFinish />} />
+            <Route path="projects" element={<CwProjects />} />
+            <Route path="projects/dom-na-holme" element={<CwProject />} />
+            <Route path="projects/zala-na-suzdalskoy" element={<CwProject />} />
+            <Route path="journal" element={<CwJournal />} />
+            <Route path="journal/izvest" element={<CwArticle />} />
+            <Route path="tech" element={<CwTech />} />
+            <Route path="for/private" element={<CwFor />} />
+            <Route path="for/designers" element={<CwFor />} />
+            <Route path="for/masters" element={<CwFor />} />
+            <Route path="for/developers" element={<CwFor />} />
+            <Route path="showroom" element={<CwShowroom />} />
+            <Route path="contacts" element={<CwContacts />} />
+          </Route>
+          <Route path="mb" element={<MbLayout />}>
+            <Route index element={<MbHome />} />
+            <Route path="finishes" element={<MbFinishes />} />
+            <Route path="finishes/veneziana" element={<MbFinish />} />
+            <Route path="finishes/marmo" element={<MbFinish />} />
+            <Route path="finishes/travertin" element={<MbFinish />} />
+            <Route path="projects" element={<MbProjects />} />
+            <Route path="projects/dom-na-holme" element={<MbProject />} />
+            <Route path="projects/zala-na-suzdalskoy" element={<MbProject />} />
+            <Route path="journal" element={<MbJournal />} />
+            <Route path="journal/izvest" element={<MbArticle />} />
+            <Route path="tech" element={<MbTech />} />
+            <Route path="for/private" element={<MbFor />} />
+            <Route path="for/designers" element={<MbFor />} />
+            <Route path="for/masters" element={<MbFor />} />
+            <Route path="for/developers" element={<MbFor />} />
+            <Route path="showroom" element={<MbShowroom />} />
+            <Route path="contacts" element={<MbContacts />} />
+          </Route>
           <Route element={<Layout />}>
             <Route index element={<HomePage />} />
             <Route path="concept-a" element={<ConceptA />} />
