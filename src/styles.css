@@ -73,6 +73,19 @@ button { cursor: pointer; }
 .site-header .dropdown > button,
 .site-header .icon-link,
 .site-header .menu-button { color: #fff; }
+.concept-switch {
+  margin: 0;
+  background: #000;
+  color: #f5f0e8;
+  border-bottom: 1px solid var(--gold);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.38rem 6vw;
+}
+.concept-switch a { color: inherit; text-decoration: none; }
+.concept-switch a.on { color: var(--gold); }
+.concept-switch a:hover { color: var(--gold); }
 main { padding-top: 0; }
 .topbar { display: flex; align-items: center; gap: 1.2rem; min-height: 72px; }
 .brand { display: flex; align-items: center; text-decoration: none; flex: none; }
