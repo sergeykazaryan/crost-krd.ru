@@ -32,6 +32,9 @@ import {
 import { DesignersPage } from "./pages/Designers.tsx";
 import { EffectPage, EffectsPage } from "./pages/Effects.tsx";
 import { HomePage } from "./pages/Home.tsx";
+import { ConceptA } from "./pages/concepts/ConceptA.tsx";
+import { ConceptB } from "./pages/concepts/ConceptB.tsx";
+import { ConceptC } from "./pages/concepts/ConceptC.tsx";
 import {
   LimeChoosePage,
   LimeClientPage,
@@ -78,6 +81,9 @@ export default function App() {
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<HomePage />} />
+            <Route path="concept-a" element={<ConceptA />} />
+            <Route path="concept-b" element={<ConceptB />} />
+            <Route path="concept-c" element={<ConceptC />} />
             <Route path="lime" element={<Navigate to="/knowledge/lime" replace />} />
             <Route path="lime/*" element={<LegacyRedirect from="/lime" to="/knowledge/lime" />} />
             <Route path="about" element={<AboutPage />} />
