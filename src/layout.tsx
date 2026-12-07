@@ -6,6 +6,31 @@ import { useCart } from "./cart.tsx";
 import { categories } from "./data.ts";
 import { media } from "./media.ts";
 
+const concepts = [
+  ["/concept-a", "A"],
+  ["/concept-b", "B"],
+  ["/concept-c", "C"],
+] as const;
+
+function ConceptSwitch({ pathname }: { pathname: string }) {
+  const path = pathname.replace(/\/$/, "") || "/";
+  const onConcept = concepts.some(([href]) => path === href);
+  if (path !== "/" && !onConcept) return null;
+  return (
+    <p className="concept-switch">
+      <span>Варианты дизайна:</span>
+      {concepts.map(([href, label], index) => (
+        <span key={href}>
+          {index > 0 ? " · " : " "}
+          <Link to={href} className={path === href ? "on" : undefined} aria-current={path === href ? "page" : undefined}>
+            {label}
+          </Link>
+        </span>
+      ))}
+    </p>
+  );
+}
+
 const knowledgeLinks = [
   ["/knowledge", "База знаний"],
   ["/school", "Школа мастеров"],
@@ -131,6 +156,7 @@ export function Layout() {
           </div>
         ) : null}
       </header>
+      <ConceptSwitch pathname={location.pathname} />
       <main id="content">
         <Outlet />
       </main>
