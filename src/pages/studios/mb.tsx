@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { Enquire, Illu, StudioFrame } from "./frame.tsx";
-import { approx, finishes, pic, projects } from "./data.ts";
+import { approx, mbFinishes as finishes, mbPic as pic, mbProjects as projects } from "./data.ts";
 import { contacts } from "../../brand.ts";
 import { useTitle } from "../../ui.tsx";
 
@@ -21,7 +21,7 @@ export function MbHome() {
   return (
     <>
       <section className="mb-hero">
-        <img src={pic.sunset} alt="" />
+        <img src={pic.corridor} alt="" />
         <div>
           <h1>Известь для архитектуры</h1>
           <p>Минеральный слой. Рука мастера. Мало слов.</p>
@@ -42,7 +42,7 @@ export function MbHome() {
         </div>
       </section>
       <figure className="mb-wide">
-        <img src={pic.stone} alt="" />
+        <img src={pic.living} alt="" />
         <figcaption className="mb-sheet" style={{ paddingTop: "0.6rem" }}>
           <Illu />
         </figcaption>
@@ -160,7 +160,7 @@ export function MbArticle() {
   return (
     <>
       <figure className="mb-wide">
-        <img src={pic.lime} alt="" />
+        <img src={pic.corner} alt="" />
       </figure>
       <section className="mb-sheet">
         <h1>Почему известь</h1>
@@ -216,7 +216,7 @@ export function MbShowroom() {
   return (
     <>
       <section className="mb-hero">
-        <img src={pic.bath} alt="" />
+        <img src={pic.chair} alt="" />
         <div>
           <h1>Шоурум</h1>
           <p>{contacts.showroom.address}</p>

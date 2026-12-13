@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { Enquire, Illu, StudioFrame } from "./frame.tsx";
-import { approx, finishes, pic, projects } from "./data.ts";
+import { approx, cwFinishes as finishes, cwPic as pic, cwProjects as projects } from "./data.ts";
 import { contacts } from "../../brand.ts";
 import { useTitle } from "../../ui.tsx";
 
@@ -48,7 +48,7 @@ export function CwHome() {
         </Link>
       </p>
       <section className="cw-split">
-        <img src={pic.lime} alt="" />
+        <img src={pic.planes} alt="" />
         <div>
           <h1>Фактуры</h1>
           <h2>Короткие имена, как у камня и ткани</h2>
@@ -85,16 +85,16 @@ export function CwProjects() {
           </figure>
         ))}
         <figure>
-          <img src={pic.bath} alt="" />
+          <img src={pic.studio} alt="" />
           <figcaption className="cw-cap">
-            <span>Мокрая стена</span>
+            <span>Светлая комната</span>
             <span>иллюстрация</span>
           </figcaption>
         </figure>
         <figure>
-          <img src={pic.stone} alt="" />
+          <img src={pic.close} alt="" />
           <figcaption className="cw-cap">
-            <span>Камень вблизи</span>
+            <span>Слой вблизи</span>
             <span>иллюстрация</span>
           </figcaption>
         </figure>
@@ -224,14 +224,14 @@ export function CwJournal() {
       <p>Истории дизайнеров и разборы стен. Не новости с восклицаниями.</p>
       <div className="cw-journal">
         <Link to="/cw/journal/izvest">
-          <img src={pic.process} alt="" />
+          <img src={pic.hands} alt="" />
           <div>
             <h2>Известь, которую кладут руками</h2>
             <p>Почему минеральный слой стареет иначе, чем плёнка.</p>
           </div>
         </Link>
         <Link to="/cw/tech">
-          <img src={pic.grey} alt="" />
+          <img src={pic.daylight} alt="" />
           <div>
             <h2>Техкарта Travertin</h2>
             <p>Слои, грунт, то, что ещё уточняется.</p>
@@ -248,7 +248,7 @@ export function CwArticle() {
     <div className="cw-wrap" style={{ maxWidth: 760, paddingBottom: "3rem" }}>
       <h1>Заметка</h1>
       <h2>Известь, которую кладут руками</h2>
-      <img src={pic.lime} alt="" style={{ width: "100%", height: 420, objectFit: "cover" }} />
+      <img src={pic.geometry} alt="" style={{ width: "100%", height: 420, objectFit: "cover" }} />
       <Illu />
       <p>Слой дышит. Цвет сидит в массе. Царапина остаётся тем же материалом, а не белым пластиком под краской.</p>
       <p>Цифры расхода и класс пожарной безопасности конкретной партии — уточняется. Их нет в опубликованном паспорте на этой странице.</p>
@@ -291,7 +291,7 @@ export function CwFor() {
   useTitle(block[0]);
   return (
     <div className="cw-wrap cw-split">
-      <img src={id === "masters" ? pic.process : pic.window} alt="" />
+      <img src={id === "masters" ? pic.hands : pic.daylight} alt="" />
       <div>
         <h1>Для кого</h1>
         <h2>{block[0]}</h2>
@@ -315,7 +315,7 @@ export function CwShowroom() {
   useTitle("Шоурум");
   return (
     <div className="cw-wrap">
-      <img src={pic.bath} alt="" style={{ width: "100%", height: "min(64vh, 640px)", objectFit: "cover" }} />
+      <img src={pic.daylight} alt="" style={{ width: "100%", height: "min(64vh, 640px)", objectFit: "cover" }} />
       <Illu />
       <h1>Студия образцов</h1>
       <h2>{contacts.showroom.address}</h2>
