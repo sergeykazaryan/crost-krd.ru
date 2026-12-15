@@ -19,3 +19,6 @@
 | close.webp | [Texture of white wall with decorative stucco](https://www.pexels.com/photo/texture-of-white-wall-with-decorative-stucco-4913793/) | Julia Filirovska | Pexels License |
 | studio.webp | [Desk lamp on stool near a potted plant](https://www.pexels.com/photo/desk-lamp-on-stool-near-a-potted-plant-7193652/) | kaboompics | Pexels License |
 | hands.webp | [Worker leveling walls with trowel](https://www.pexels.com/photo/worker-leveling-walls-with-trowel-during-repairs-5767932/) | Ksenia Chernaya | Pexels License |
+| tex-smooth.webp | [White wall paint](https://www.pexels.com/photo/white-wall-paint-1260727/) | Sasha Martynov | Pexels License |
+| tex-vein.webp | [Cream plaster folds](https://www.pexels.com/photo/white-paper-with-black-lines-7232830/) | Artem Podrez | Pexels License |
+| tex-mineral.webp | [Uneven plaster surface](https://www.pexels.com/photo/uneven-plaster-surface-7941435/) | Yulia Shapereva | Pexels License |
