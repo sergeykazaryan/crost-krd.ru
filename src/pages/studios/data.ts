@@ -16,6 +16,9 @@ export const cwPic = {
   studio: asset("/images/cw/studio.webp"),
   hands: asset("/images/cw/hands.webp"),
   daylight: asset("/images/cw/daylight.webp"),
+  texSmooth: asset("/images/cw/tex-smooth.webp"),
+  texVein: asset("/images/cw/tex-vein.webp"),
+  texMineral: asset("/images/cw/tex-mineral.webp"),
 };
 
 /** Тёплая глина и мягкий известняк. Только маршрут /mb/. */
@@ -31,6 +34,9 @@ export const mbPic = {
   corner: asset("/images/mb/corner.webp"),
   chair: asset("/images/mb/chair.webp"),
   headboard: asset("/images/mb/headboard.webp"),
+  texGreige: asset("/images/mb/tex-greige.webp"),
+  texClay: asset("/images/mb/tex-clay.webp"),
+  texEarth: asset("/images/mb/tex-earth.webp"),
 };
 
 export function approx(slug: string): string {

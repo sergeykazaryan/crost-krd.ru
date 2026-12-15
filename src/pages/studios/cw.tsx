@@ -31,8 +31,27 @@ function Cap({ name, place, to }: { name: string; place: string; to: string }) {
 
 export function CwHome() {
   useTitle("CROST · проекты");
+  const fold = [
+    { id: finishes[0].id, name: finishes[0].name, product: finishes[0].product, image: pic.texSmooth },
+    { id: finishes[1].id, name: finishes[1].name, product: finishes[1].product, image: pic.texVein },
+    { id: finishes[2].id, name: finishes[2].name, product: finishes[2].product, image: pic.texMineral },
+  ];
   return (
-    <div className="cw-wrap">
+    <>
+      <section className="fold" aria-label="Фактуры">
+        {fold.map((item, index) => (
+          <Link key={item.id} to={`/cw/finishes/${item.id}`}>
+            <img src={item.image} alt="" loading="eager" decoding={index === 0 ? "sync" : "async"} fetchPriority={index === 0 ? "high" : "auto"} />
+            <span className="fold-cap">
+              {index === 0 ? <i className="fold-kicker">Фактуры</i> : null}
+              <b>{item.name}</b>
+              <small>{item.product}</small>
+              <em className="illu">иллюстрация</em>
+            </span>
+          </Link>
+        ))}
+      </section>
+      <div className="cw-wrap">
       <div className="cw-hero-grid">
         {projects.map((project) => (
           <figure key={project.id}>
@@ -67,7 +86,8 @@ export function CwHome() {
           </p>
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 }
 

@@ -18,3 +18,6 @@
 | corner.webp | [Interior with a brass chest](https://www.pexels.com/photo/elegant-minimalist-interior-with-brass-chest-32103606/) | Pavel Morillo | Pexels License |
 | chair.webp | [Limewash walls and wood armchair](https://www.pexels.com/photo/studio-with-limewash-textured-walls-and-wood-armchair-27522843/) | Pavel Morillo | Pexels License |
 | headboard.webp | [Pillows arranged in bed](https://www.pexels.com/photo/pillows-arranged-in-bed-6969935/) | Mikhail Nilov | Pexels License |
+| tex-greige.webp | [Stucco wall](https://www.pexels.com/photo/photo-of-a-stucco-wall-11236687/) | Seamlesstextures | Pexels License |
+| tex-clay.webp | [Beige plaster wall](https://www.pexels.com/photo/close-up-photo-of-a-beige-painted-concrete-wall-12998745/) | Sora NoAo | Pexels License |
+| tex-earth.webp | [Warm clay plaster](https://www.pexels.com/photo/a-brown-rough-concrete-surface-in-square-format-11254903/) | Seamlesstextures | Pexels License |

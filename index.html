@@ -11,6 +11,26 @@
     <link rel="icon" href="%BASE_URL%favicon.ico" />
     <script>
       (function () {
+        var path = location.pathname.replace(/\/+$/, "");
+        var base = "%BASE_URL%".replace(/\/+$/, "");
+        var sets = {
+          cw: ["images/cw/tex-smooth.webp", "images/cw/tex-vein.webp", "images/cw/tex-mineral.webp"],
+          mb: ["images/mb/tex-greige.webp", "images/mb/tex-clay.webp", "images/mb/tex-earth.webp"],
+        };
+        var key = path === base + "/cw" ? "cw" : path === base + "/mb" ? "mb" : "";
+        if (!key) return;
+        sets[key].forEach(function (file, index) {
+          var link = document.createElement("link");
+          link.rel = "preload";
+          link.as = "image";
+          link.href = base + "/" + file;
+          if (index === 0) link.setAttribute("fetchpriority", "high");
+          document.head.appendChild(link);
+        });
+      })();
+    </script>
+    <script>
+      (function () {
         var redirect = sessionStorage.getItem("gh-pages-redirect");
         if (!redirect) return;
         sessionStorage.removeItem("gh-pages-redirect");

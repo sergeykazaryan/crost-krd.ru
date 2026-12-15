@@ -18,15 +18,25 @@ export function MbLayout() {
 
 export function MbHome() {
   useTitle("CROST · сырьё");
+  const fold = [
+    { id: finishes[0].id, name: finishes[0].name, product: finishes[0].product, image: pic.texGreige },
+    { id: finishes[1].id, name: finishes[1].name, product: finishes[1].product, image: pic.texClay },
+    { id: finishes[2].id, name: finishes[2].name, product: finishes[2].product, image: pic.texEarth },
+  ];
   return (
     <>
-      <section className="mb-hero">
-        <img src={pic.corridor} alt="" />
-        <div>
-          <h1>Известь для архитектуры</h1>
-          <p>Минеральный слой. Рука мастера. Мало слов.</p>
-          <Illu />
-        </div>
+      <section className="fold" aria-label="Фактуры">
+        {fold.map((item, index) => (
+          <Link key={item.id} to={`/mb/finishes/${item.id}`}>
+            <img src={item.image} alt="" loading="eager" decoding={index === 0 ? "sync" : "async"} fetchPriority={index === 0 ? "high" : "auto"} />
+            <span className="fold-cap">
+              {index === 0 ? <i className="fold-kicker">Известь</i> : null}
+              <b>{item.name}</b>
+              <small>{item.product}</small>
+              <em className="illu">иллюстрация</em>
+            </span>
+          </Link>
+        ))}
       </section>
       <section className="mb-sheet">
         <p>Что мы делаем</p>
@@ -43,6 +53,12 @@ export function MbHome() {
       </section>
       <figure className="mb-wide">
         <img src={pic.living} alt="" />
+        <figcaption className="mb-sheet" style={{ paddingTop: "0.6rem" }}>
+          <Illu />
+        </figcaption>
+      </figure>
+      <figure className="mb-wide">
+        <img src={pic.corridor} alt="" />
         <figcaption className="mb-sheet" style={{ paddingTop: "0.6rem" }}>
           <Illu />
         </figcaption>
